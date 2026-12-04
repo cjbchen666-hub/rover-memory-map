@@ -23,9 +23,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BS_URL: https://aka.doubaocdn.com/s/5VOgwYKRVR
+  BS_URL: https://aka.doubaocdn.com/s/M00V32nNTm
   BS_SHA: 6af0965f767f93f1588d2944b9568c8b2d750a9a97ceae8980e5cb98193534bf
-  CONSOLIDATE_URL: https://aka.doubaocdn.com/s/uDm7I517qh
+  CONSOLIDATE_URL: https://aka.doubaocdn.com/s/hH0urKd4yp
   CONSOLIDATE_SHA: 16ddc09a1efc4a659fdba1286b0a36f816c1e68a34cb0c3352d54f63bea758b5
   MEM_URL: https://aka.doubaocdn.com/s/OiXfUtCEBq
   MEM_SHA: f1552438b3e7a3a457e0c8df081ba7269591b1704d9179dacc1dbd77e12db6bb
@@ -35,8 +35,8 @@ env:
   STATE_SHA: 6ff20e3725f13e1c0322bb6d5bc232f470122ee1aa76dd6c73bc8081325d766c
   RPT_URL: https://aka.doubaocdn.com/s/UGOMI2vwvZ
   RPT_SHA: 46ba3f48083bf3eda5a9de3dbc11d9e663bfb141fc43b55e1c42b931746d262c
-  BELIEFS_URL: https://aka.doubaocdn.com/s/mApFQSGQeq
-  BELIEFS_SHA: 41e76390ab07758bae75cde4cbceebf1473a505d4b0c97825cb6307d7a0bbf77
+  BELIEFS_URL: https://aka.doubaocdn.com/s/XIli34HrOZ
+  BELIEFS_SHA: 0ccda4b272d9e358636e27bddfd6f47b702d7f3f16d0492739da49e0d79104bf
 
 jobs:
   build:

@@ -929,7 +929,7 @@ button { min-height:44px; }
 
 
 <script type="application/json" id="beliefs-data">
-{"beliefs":[{"id":"B1","statement":"AI agent 缺乏元认知能力——无法检查自己的产出是否和证据一致，这是当前架构的结构性缺陷而非调参问题","confidence":0.72,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"contested","supporting":[30,31,33,36,37,38,39,44,54],"contradicting":[43],"source_levels":["L1","L1","L3","L3","L3","L3","L1","L3","L1"],"first_formed":"2026-09-11","last_updated":"2026-12-04","history":[{"date":"2026-09-11","confidence":0.6,"reason":"点30首次发现agent缺乏metacognitive loop","type":"evidence","evidence_change":"新增证据点 30"},{"date":"2026-09-12","confidence":0.75,"reason":"点43 Humanoid机器人同样缺乏元认知，跨场景验证","type":"evidence","evidence_change":"新增证据点 43"},{"date":"2026-09-13","confidence":0.85,"reason":"点37/38 L1论文证据支持，点44/54补充，点43部分反驳","type":"evidence","evidence_change":"新增证据点 37,44,43"},{"date":"2026-09-13","confidence":0.68,"reason":"结算校准：证据来源等级重估。9条支持中仅3条L1、6条L3；1条反驳L3。按来源等级加权后，L3证据降权，置信度从0.85下调至0.68","type":"calibration","evidence_change":"支持9条(3L1+6L3) / 反驳1条(L3)"},{"date":"2026-09-30","confidence":0.72,"reason":"结算更新：9支持/1反驳，来源L1,L1,L3,L3,L3,L3,L1,L3,L1"}]},{"id":"B2","statement":"\"数据考古\"方法跨领域通用——重读已有数据/遗存能发现新结论，在天文、考古、AI三个领域都有独立实证","confidence":0.68,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[25,26,27,28,32,37,38,39],"contradicting":[],"source_levels":["L2","L3","L3","L3","L3","L3","L3","L1"],"first_formed":"2026-09-11","last_updated":"2026-12-04","history":[{"date":"2026-09-11","confidence":0.6,"reason":"点25 Chandra数据考古首次发现，点37 BabyLM验证","type":"evidence","evidence_change":"新增证据点 25,37"},{"date":"2026-09-12","confidence":0.88,"reason":"点27天问三号+点32稽中遗址跨领域验证，8个独立证据含L1","type":"evidence","evidence_change":"新增证据点 27,32"},{"date":"2026-09-13","confidence":0.7,"reason":"结算更新：8支持/0反驳，来源L3,L3,L3,L3,L3,L1,L1,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.68,"reason":"结算更新：8支持/0反驳，来源L2,L3,L3,L3,L3,L3,L3,L1"}]},{"id":"B3","statement":"AI 对就业的影响是分层的——创造/专家层被重塑，翻译/协调层被移除，而非简单的\"替代\"或\"重塑\"","confidence":0.7,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[6,10,11,13,14,35,40,49,55],"contradicting":[],"source_levels":["L3","L3","L1","L3","L3","L3","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-04","history":[{"date":"2026-09-10","confidence":0.5,"reason":"点6 Karpathy提出\"重塑非替代\"，点11 MIT数据反驳","type":"evidence","evidence_change":"新增证据点 6,11"},{"date":"2026-09-11","confidence":0.65,"reason":"点13职业评分模式+点14银行数据支持分层判断","type":"evidence","evidence_change":"新增证据点 13,14"},{"date":"2026-09-12","confidence":0.78,"reason":"点35/40/49持续验证，零售裁员数据强化协调层移除判断，含L2证据","type":"evidence","evidence_change":"新增证据点 35"},{"date":"2026-09-13","confidence":0.7,"reason":"结算更新：9支持/0反驳，来源L3,L3,L1,L3,L3,L3,L3,L3,L3","type":"calibration"}]},{"id":"B4","statement":"预训练 scaling 仍能提升 benchmark 能力，但核心机制（统计预测）12年未变，\"撞墙\"更多是工程bug而非物理极限","confidence":0.24,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"rejected","supporting":[1,2,3,12,17],"contradicting":[50,51,52],"source_levels":["L1","L3","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-04","history":[{"date":"2026-09-10","confidence":0.7,"reason":"点1姚顺宇断言+点2/3独立验证，偏向乐观","type":"evidence","evidence_change":"新增证据点 1,2"},{"date":"2026-09-12","confidence":0.4,"reason":"点50/51/52三条矛盾线指向机制未变，且全为L3来源，置信度截断到cap 0.40","type":"evidence","evidence_change":"新增证据点 50"},{"date":"2026-09-13","confidence":0.24,"reason":"结算更新：5支持/3反驳，来源L1,L3,L3,L3,L3","type":"calibration"}]},{"id":"B5","statement":"AI 安全治理走\"加固而非减速\"路线——领先机构倾向于用护栏/监测/身份审查替代研发减速","confidence":0.4,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"contested","supporting":[8,12,15,23],"contradicting":[5],"source_levels":["L1","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-04","history":[{"date":"2026-09-10","confidence":0.6,"reason":"点8员工联名减速vs机构回应不减研发，首次形成判断","type":"evidence","evidence_change":"新增证据点 8"},{"date":"2026-09-11","confidence":0.4,"reason":"点15量化护栏效果+点23 OpenAI加固行动清单验证，但全为L3来源，截断到cap 0.40","type":"evidence","evidence_change":"新增证据点 15,23"},{"date":"2026-09-13","confidence":0.36,"reason":"结算更新：4支持/1反驳，来源L3,L3,L3,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.4,"reason":"结算更新：4支持/1反驳，来源L1,L3,L3,L3"}]},{"id":"B6","statement":"中国家庭从\"加杠杆消费\"转向\"主动去杠杆\"——2026上半年住户贷款净减少3668亿元，是有统计以来首次上半年净减少","confidence":0.42,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[33,53],"contradicting":[],"source_levels":["L3","L1"],"first_formed":"2026-09-12","last_updated":"2026-12-04","history":[{"date":"2026-09-12","confidence":0.85,"reason":"点53央行数据+点33生物基因跨领域对照，含L1证据，首次形成","type":"evidence","evidence_change":"新增证据点 53,33"},{"date":"2026-09-13","confidence":0.38,"reason":"结算更新：2支持/0反驳，来源L3,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.42,"reason":"结算更新：2支持/0反驳，来源L3,L1"}]},{"id":"B7","statement":"格/范畴论是认知/符号系统的普遍数学结构——LLM嵌入空间自发形成概念格（点63）、音乐理论用FCA/概念格分析和声（点68）、化学/生物信息学/软件工程显式使用FCA（点69）、物理学用范畴论作为核心数学语言（点80），四个独立领域并行验证","confidence":1.0,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"settled","supporting":[63,68,69,80,71,72,73,74,75,76,77,78,79],"contradicting":[],"source_levels":["L1","L3","L3","L3","L1","L1","L3","L1","L1","L3","L1","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-04","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点63/68/69/80跨4领域并行验证，点71-79数学结构系列进一步支持","type":"evidence","evidence_change":"新增证据点 63,71"},{"date":"2026-09-13","confidence":1.0,"reason":"结算校准：13条支持/0反驳，其中7条L1高等级证据，跨数学/神经科学/化学/AI 4个独立领域并行验证，无反证，置信度上限解除，从0.50上调至1.00","type":"calibration","evidence_change":"支持13条(7L1+6L3) / 反驳0条"},{"date":"2026-12-04","confidence":1.0,"reason":"结算更新：13支持/0反驳，来源L1,L3,L3,L3,L1,L1,L3,L1,L1,L3,L1,L3,L3"}]},{"id":"B8","statement":"低生育率是'预测悲观'的认知结果而非意愿消失——期望子女数1.8并不低，但意愿到行为的转化被现实障碍消解（计划1.6→现实1.1，断裂超0.5个）；经济预期与生育意愿正相关，对未来的悲观预测（经济/职业/住房/教育成本）是核心障碍","confidence":0.46,"confidence_cap":0.65,"cap_reason":"含 L3 证据","status":"active","supporting":[107,108,109,105],"contradicting":[],"source_levels":["L3","L3","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-04","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点107全球人口格局转折+点108政策失灵+点109意愿-计划-行为三层断裂+点105预测加工理论跨领域连接","type":"evidence","evidence_change":"新增证据点 107,108,109,105"},{"date":"2026-09-13","confidence":0.46,"reason":"结算更新：4支持/0反驳，来源L3,L3,L3,L3","type":"calibration"}]},{"id":"B9","statement":"制度时滞决定技术落地速度——同一技术极限，落地速度差来自制度环境：CFRP快速落地（中国体制+国产化驱动）vs 墨西拿大桥反复拉锯（意大利审计-资金循环拖延）vs MSR取消（制度时滞直接杀死项目），制度时滞的严重程度光谱从拖延到终止","confidence":0.52,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[87,88,89,90],"contradicting":[],"source_levels":["L2","L1","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-04","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点87-90极限工程系列：墨西拿大桥/MSR取消/CFRP落地对比，制度时滞成为新观察维度","type":"evidence","evidence_change":"新增证据点 87"},{"date":"2026-09-13","confidence":0.52,"reason":"结算更新：4支持/0反驳，来源L2,L1,L3,L3","type":"calibration"}]},{"id":"B10","statement":"范式转变是21世纪初跨领域普遍现象——点84之后连续24个点每个都是新领域的范式转变：材料科学（三维体→二维原子层）、神经科学（数字计算机→模拟计算系统）、语言学（人类独有→人与AI比较）、货币体系（主权货币→可编程货币）、系统编程（隐式→显式）、认知心理学（模块化→预测化）、能源（化石→可再生+核聚变）、人口（增长→转折）","confidence":1.0,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"settled","supporting":[84,85,86,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107],"contradicting":[],"source_levels":["L3","L3","L2","L2","L1","L3","L3","L2","L3","L1","L3","L1","L1","L1","L1","L3","L3","L3","L1","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-04","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点84-107连续24个新领域范式转变，覆盖材料/神经/语言/货币/编程/认知/能源/人口8大领域","type":"evidence","evidence_change":"新增证据点 84"},{"date":"2026-09-13","confidence":1.0,"reason":"结算更新：20支持/0反驳，来源L3,L3,L2,L2,L1,L3,L3,L2,L3,L1,L3,L1,L1,L1,L1,L3,L3,L3,L1,L3","type":"calibration"},{"date":"2026-12-04","confidence":1.0,"reason":"结算更新：20支持/0反驳，来源L3,L3,L2,L2,L1,L3,L3,L2,L3,L1,L3,L1,L1,L1,L1,L3,L3,L3,L1,L3"}]}],"tensions":[{"belief_a":"B1","belief_b":"B6","description":"AI agent 缺乏元认知能力——无法检查自己的产出是否和证据一致，这是当前架... vs 中国家庭从\"加杠杆消费\"转向\"主动去杠杆\"——2026上半年住户贷款净减少366...（点33是2026上半年住户贷款净减少3668亿元（有统计以来第一次上半年住户贷款净减少），央行罕见首次定调\"居民主动适度）","status":"unresolved","lean":"B1","needed_evidence":"需要更多证据来解决「B1」与「B6」的矛盾"},{"belief_a":"B8","belief_b":"B6","description":"B8（低生育率是预测悲观的认知结果）vs B6（中国家庭从加杠杆消费转向主动去杠杆）——两者共享'对未来经济的悲观预期'这一底层机制：点109发现经济预期与生育意愿正相关（预测悲观→低生育），点33/B6发现2026上半年住户贷款净减少3668亿元（预测悲观→去杠杆）。这不是矛盾，而是同一认知机制在两个领域的并行表现——'预测悲观'同时导致低生育率和消费收缩","status":"unresolved","lean":"补充关系（非矛盾）","needed_evidence":"需要更多跨国家证据验证'预测悲观→低生育+去杠杆'的并行机制，特别是经济预期指标与生育率/储蓄率的相关性研究"}]}
+{"beliefs":[{"id":"B1","statement":"AI agent 缺乏元认知能力——无法检查自己的产出是否和证据一致，这是当前架构的结构性缺陷而非调参问题","confidence":0.72,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"contested","supporting":[30,31,33,36,37,38,39,44,54],"contradicting":[43],"source_levels":["L1","L1","L3","L3","L3","L3","L1","L3","L1"],"first_formed":"2026-09-11","last_updated":"2026-12-23","history":[{"date":"2026-09-11","confidence":0.6,"reason":"点30首次发现agent缺乏metacognitive loop","type":"evidence","evidence_change":"新增证据点 30"},{"date":"2026-09-12","confidence":0.75,"reason":"点43 Humanoid机器人同样缺乏元认知，跨场景验证","type":"evidence","evidence_change":"新增证据点 43"},{"date":"2026-09-13","confidence":0.85,"reason":"点37/38 L1论文证据支持，点44/54补充，点43部分反驳","type":"evidence","evidence_change":"新增证据点 37,44,43"},{"date":"2026-09-13","confidence":0.68,"reason":"结算校准：证据来源等级重估。9条支持中仅3条L1、6条L3；1条反驳L3。按来源等级加权后，L3证据降权，置信度从0.85下调至0.68","type":"calibration","evidence_change":"支持9条(3L1+6L3) / 反驳1条(L3)"},{"date":"2026-09-30","confidence":0.72,"reason":"结算更新：9支持/1反驳，来源L1,L1,L3,L3,L3,L3,L1,L3,L1"}]},{"id":"B2","statement":"\"数据考古\"方法跨领域通用——重读已有数据/遗存能发现新结论，在天文、考古、AI三个领域都有独立实证","confidence":0.68,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[25,26,27,28,32,37,38,39],"contradicting":[],"source_levels":["L2","L3","L3","L3","L3","L3","L3","L1"],"first_formed":"2026-09-11","last_updated":"2026-12-23","history":[{"date":"2026-09-11","confidence":0.6,"reason":"点25 Chandra数据考古首次发现，点37 BabyLM验证","type":"evidence","evidence_change":"新增证据点 25,37"},{"date":"2026-09-12","confidence":0.88,"reason":"点27天问三号+点32稽中遗址跨领域验证，8个独立证据含L1","type":"evidence","evidence_change":"新增证据点 27,32"},{"date":"2026-09-13","confidence":0.7,"reason":"结算更新：8支持/0反驳，来源L3,L3,L3,L3,L3,L1,L1,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.68,"reason":"结算更新：8支持/0反驳，来源L2,L3,L3,L3,L3,L3,L3,L1"}]},{"id":"B3","statement":"AI 对就业的影响是分层的——创造/专家层被重塑，翻译/协调层被移除，而非简单的\"替代\"或\"重塑\"","confidence":0.7,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[6,10,11,13,14,35,40,49,55],"contradicting":[],"source_levels":["L3","L3","L1","L3","L3","L3","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-23","history":[{"date":"2026-09-10","confidence":0.5,"reason":"点6 Karpathy提出\"重塑非替代\"，点11 MIT数据反驳","type":"evidence","evidence_change":"新增证据点 6,11"},{"date":"2026-09-11","confidence":0.65,"reason":"点13职业评分模式+点14银行数据支持分层判断","type":"evidence","evidence_change":"新增证据点 13,14"},{"date":"2026-09-12","confidence":0.78,"reason":"点35/40/49持续验证，零售裁员数据强化协调层移除判断，含L2证据","type":"evidence","evidence_change":"新增证据点 35"},{"date":"2026-09-13","confidence":0.7,"reason":"结算更新：9支持/0反驳，来源L3,L3,L1,L3,L3,L3,L3,L3,L3","type":"calibration"}]},{"id":"B4","statement":"预训练 scaling 仍能提升 benchmark 能力，但核心机制（统计预测）12年未变，\"撞墙\"更多是工程bug而非物理极限","confidence":0.24,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"rejected","supporting":[1,2,3,12,17],"contradicting":[50,51,52],"source_levels":["L1","L3","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-23","history":[{"date":"2026-09-10","confidence":0.7,"reason":"点1姚顺宇断言+点2/3独立验证，偏向乐观","type":"evidence","evidence_change":"新增证据点 1,2"},{"date":"2026-09-12","confidence":0.4,"reason":"点50/51/52三条矛盾线指向机制未变，且全为L3来源，置信度截断到cap 0.40","type":"evidence","evidence_change":"新增证据点 50"},{"date":"2026-09-13","confidence":0.24,"reason":"结算更新：5支持/3反驳，来源L1,L3,L3,L3,L3","type":"calibration"}]},{"id":"B5","statement":"AI 安全治理走\"加固而非减速\"路线——领先机构倾向于用护栏/监测/身份审查替代研发减速","confidence":0.4,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"contested","supporting":[8,12,15,23],"contradicting":[5],"source_levels":["L1","L3","L3","L3"],"first_formed":"2026-09-10","last_updated":"2026-12-23","history":[{"date":"2026-09-10","confidence":0.6,"reason":"点8员工联名减速vs机构回应不减研发，首次形成判断","type":"evidence","evidence_change":"新增证据点 8"},{"date":"2026-09-11","confidence":0.4,"reason":"点15量化护栏效果+点23 OpenAI加固行动清单验证，但全为L3来源，截断到cap 0.40","type":"evidence","evidence_change":"新增证据点 15,23"},{"date":"2026-09-13","confidence":0.36,"reason":"结算更新：4支持/1反驳，来源L3,L3,L3,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.4,"reason":"结算更新：4支持/1反驳，来源L1,L3,L3,L3"}]},{"id":"B6","statement":"中国家庭从\"加杠杆消费\"转向\"主动去杠杆\"——2026上半年住户贷款净减少3668亿元，是有统计以来首次上半年净减少","confidence":0.42,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[33,53],"contradicting":[],"source_levels":["L3","L1"],"first_formed":"2026-09-12","last_updated":"2026-12-23","history":[{"date":"2026-09-12","confidence":0.85,"reason":"点53央行数据+点33生物基因跨领域对照，含L1证据，首次形成","type":"evidence","evidence_change":"新增证据点 53,33"},{"date":"2026-09-13","confidence":0.38,"reason":"结算更新：2支持/0反驳，来源L3,L3","type":"calibration"},{"date":"2026-09-30","confidence":0.42,"reason":"结算更新：2支持/0反驳，来源L3,L1"}]},{"id":"B7","statement":"格/范畴论是认知/符号系统的普遍数学结构——LLM嵌入空间自发形成概念格（点63）、音乐理论用FCA/概念格分析和声（点68）、化学/生物信息学/软件工程显式使用FCA（点69）、物理学用范畴论作为核心数学语言（点80），四个独立领域并行验证","confidence":1.0,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"settled","supporting":[63,68,69,80,71,72,73,74,75,76,77,78,79],"contradicting":[],"source_levels":["L1","L3","L3","L3","L1","L1","L3","L1","L1","L3","L1","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-23","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点63/68/69/80跨4领域并行验证，点71-79数学结构系列进一步支持","type":"evidence","evidence_change":"新增证据点 63,71"},{"date":"2026-09-13","confidence":1.0,"reason":"结算校准：13条支持/0反驳，其中7条L1高等级证据，跨数学/神经科学/化学/AI 4个独立领域并行验证，无反证，置信度上限解除，从0.50上调至1.00","type":"calibration","evidence_change":"支持13条(7L1+6L3) / 反驳0条"},{"date":"2026-12-23","confidence":1.0,"reason":"结算更新：13支持/0反驳，来源L1,L3,L3,L3,L1,L1,L3,L1,L1,L3,L1,L3,L3"}]},{"id":"B8","statement":"低生育率是'预测悲观'的认知结果而非意愿消失——期望子女数1.8并不低，但意愿到行为的转化被现实障碍消解（计划1.6→现实1.1，断裂超0.5个）；经济预期与生育意愿正相关，对未来的悲观预测（经济/职业/住房/教育成本）是核心障碍","confidence":0.46,"confidence_cap":0.65,"cap_reason":"含 L3 证据","status":"active","supporting":[107,108,109,105],"contradicting":[],"source_levels":["L3","L3","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-23","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点107全球人口格局转折+点108政策失灵+点109意愿-计划-行为三层断裂+点105预测加工理论跨领域连接","type":"evidence","evidence_change":"新增证据点 107,108,109,105"},{"date":"2026-09-13","confidence":0.46,"reason":"结算更新：4支持/0反驳，来源L3,L3,L3,L3","type":"calibration"}]},{"id":"B9","statement":"制度时滞决定技术落地速度——同一技术极限，落地速度差来自制度环境：CFRP快速落地（中国体制+国产化驱动）vs 墨西拿大桥反复拉锯（意大利审计-资金循环拖延）vs MSR取消（制度时滞直接杀死项目），制度时滞的严重程度光谱从拖延到终止","confidence":0.52,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"active","supporting":[87,88,89,90],"contradicting":[],"source_levels":["L2","L1","L3","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-23","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点87-90极限工程系列：墨西拿大桥/MSR取消/CFRP落地对比，制度时滞成为新观察维度","type":"evidence","evidence_change":"新增证据点 87"},{"date":"2026-09-13","confidence":0.52,"reason":"结算更新：4支持/0反驳，来源L2,L1,L3,L3","type":"calibration"}]},{"id":"B10","statement":"范式转变是21世纪初跨领域普遍现象——点84之后连续24个点每个都是新领域的范式转变：材料科学（三维体→二维原子层）、神经科学（数字计算机→模拟计算系统）、语言学（人类独有→人与AI比较）、货币体系（主权货币→可编程货币）、系统编程（隐式→显式）、认知心理学（模块化→预测化）、能源（化石→可再生+核聚变）、人口（增长→转折）","confidence":1.0,"confidence_cap":1.0,"cap_reason":"含 L1 证据","status":"settled","supporting":[84,85,86,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107],"contradicting":[],"source_levels":["L3","L3","L2","L2","L1","L3","L3","L2","L3","L1","L3","L1","L1","L1","L1","L3","L3","L3","L1","L3"],"first_formed":"2026-09-13","last_updated":"2026-12-23","history":[{"date":"2026-09-13","confidence":0.5,"reason":"点84-107连续24个新领域范式转变，覆盖材料/神经/语言/货币/编程/认知/能源/人口8大领域","type":"evidence","evidence_change":"新增证据点 84"},{"date":"2026-09-13","confidence":1.0,"reason":"结算更新：20支持/0反驳，来源L3,L3,L2,L2,L1,L3,L3,L2,L3,L1,L3,L1,L1,L1,L1,L3,L3,L3,L1,L3","type":"calibration"},{"date":"2026-12-23","confidence":1.0,"reason":"结算更新：20支持/0反驳，来源L3,L3,L2,L2,L1,L3,L3,L2,L3,L1,L3,L1,L1,L1,L1,L3,L3,L3,L1,L3"}]}],"tensions":[{"belief_a":"B1","belief_b":"B6","description":"AI agent 缺乏元认知能力——无法检查自己的产出是否和证据一致，这是当前架... vs 中国家庭从\"加杠杆消费\"转向\"主动去杠杆\"——2026上半年住户贷款净减少366...（点33是2026上半年住户贷款净减少3668亿元（有统计以来第一次上半年住户贷款净减少），央行罕见首次定调\"居民主动适度）","status":"unresolved","lean":"B1","needed_evidence":"需要更多证据来解决「B1」与「B6」的矛盾"},{"belief_a":"B8","belief_b":"B6","description":"B8（低生育率是预测悲观的认知结果）vs B6（中国家庭从加杠杆消费转向主动去杠杆）——两者共享'对未来经济的悲观预期'这一底层机制：点109发现经济预期与生育意愿正相关（预测悲观→低生育），点33/B6发现2026上半年住户贷款净减少3668亿元（预测悲观→去杠杆）。这不是矛盾，而是同一认知机制在两个领域的并行表现——'预测悲观'同时导致低生育率和消费收缩","status":"unresolved","lean":"补充关系（非矛盾）","needed_evidence":"需要更多跨国家证据验证'预测悲观→低生育+去杠杆'的并行机制，特别是经济预期指标与生育率/储蓄率的相关性研究"}]}
 </script>
 
 </head>
@@ -992,7 +992,7 @@ button { min-height:44px; }
                 </span><span class="conf-hist-item" style="display:inline-block;margin-right:12px;margin-bottom:6px;padding:4px 10px;border-radius:6px;background:rgba(126,231,135,0.1);border:1px solid rgba(126,231,135,0.3);">
                   <span style="color:#7ee787;font-weight:700;margin-right:4px">✚</span>
                   <span style="color:#7ee787;font-size:11px;font-weight:600;margin-right:6px">证据累积</span>
-                  <span style="color:var(--muted);font-size:11px">2026-12-04</span>
+                  <span style="color:var(--muted);font-size:11px">2026-12-23</span>
                   <span style="color:var(--text);font-weight:700;margin-left:6px">1.00</span>
                   <br><span style="color:var(--muted);font-size:11px;line-height:1.4">结算更新：13支持/0反驳，来源L1,L3,L3,L3,L1,L1,L3,L1,L1,L3,L1,L3,L3</span>
                 </span></div>
@@ -1023,7 +1023,7 @@ button { min-height:44px; }
                 </span><span class="conf-hist-item" style="display:inline-block;margin-right:12px;margin-bottom:6px;padding:4px 10px;border-radius:6px;background:rgba(126,231,135,0.1);border:1px solid rgba(126,231,135,0.3);">
                   <span style="color:#7ee787;font-weight:700;margin-right:4px">✚</span>
                   <span style="color:#7ee787;font-size:11px;font-weight:600;margin-right:6px">证据累积</span>
-                  <span style="color:var(--muted);font-size:11px">2026-12-04</span>
+                  <span style="color:var(--muted);font-size:11px">2026-12-23</span>
                   <span style="color:var(--text);font-weight:700;margin-left:6px">1.00</span>
                   <br><span style="color:var(--muted);font-size:11px;line-height:1.4">结算更新：20支持/0反驳，来源L3,L3,L2,L2,L1,L3,L3,L2,L3,L1,L3,L1,L1,L1,L1,L3,L3,L3,L1,L3</span>
                 </span></div>
@@ -1364,11 +1364,11 @@ button { min-height:44px; }
           <span class="leads-title">待追线索 · pending_leads</span><span class="leads-count">5 条</span><span class="leads-arrow">▸</span>
         </div>
         <ol class="leads-body" style="display:none">
-    <li>{&#x27;lead&#x27;: &#x27;找实证工作量化&quot;先贴类型标签再看证据&quot;对判断的污染幅度（labeling/anchoring 对诊断结论的偏移量）&#x27;, &#x27;motive&#x27;: &#x27;点288 的答疑社区漫画给出机制假说，</li>
-<li>{&#x27;lead&#x27;: &#x27;把 frame collapse 概念引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值&#x27;,</li>
+    <li>{&#x27;lead&#x27;: &#x27;把 frame collapse 概念引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值&#x27;,</li>
 <li>{&#x27;lead&#x27;: &#x27;把 Wunderer inhomogeneous-pool 偏压结论移植到 ΔρDCCA：报 ρ 之前先量化窗内 PD/regime 离散度，离散度大的窗不报单点 ρ、改报偏压方向</li>
 <li>{&#x27;lead&#x27;: &#x27;复算 Wergen-Bogner-Krug 2011：detrend 后 lower records 仍显著偏少的机制，是否就是 ΔρDCCA bootstrap 临界值单侧漂移的</li>
 <li>{&#x27;lead&#x27;: &#x27;把 HIT/平稳 frame 近似度量化引进 ΔρDCCA：报 ρ 之前先报窗内 RMS 各向异性比/大尺度间歇指纹&#x27;, &#x27;motive&#x27;: &#x27;点285 Mori/Watanabe</li>
+<li>{&#x27;lead&#x27;: &#x27;量化 aka 短链 TTL 并前移到探活：记录每条短链从上传到 403 的小时数，在过期前主动刷新&#x27;, &#x27;motive&#x27;: &#x27;12-04 上传的 7 条短链到 12-24 已全部 </li>
 </ol></div></div>
 
 <!-- [重构] 粘性工具栏：搜索 + 筛选按钮 + 回到顶部 -->
@@ -1476,9 +1476,44 @@ button { min-height:44px; }
     <button class="tl-btn" onclick="collapseAllTrail()">全部收起</button>
     <button class="tl-btn" onclick="exportMarkdown()">导出 MD</button>
     <button class="tl-btn" onclick="exportJSON()">导出 JSON</button>
-    <span class="tl-count" id="tlCount">共 287 步</span>
+    <span class="tl-count" id="tlCount">共 288 步</span>
   </div>
   <div class="tl" id="trailList">
+        <div class="tl-card" data-step="288">
+          <div class="tl-card-head" onclick="toggleTrail(this)">
+            <div class="tl-card-left">
+              <span class="tl-step-num">#288</span>
+              <span class="tl-card-time">2026-12-04 19:26</span>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-card-start" title="random_start.sh 抽签失败回退到 https://xkcd.com/ 首页（脚本输出 &quot;xkcd（随机失败，回退首页）&quot;），顺着首页当期漫画读到 ">random_start.sh 抽签失败回退到 https://xkcd.com/ …</span>
+              <span class="tl-card-angle" title="找矛盾">找矛盾</span>
+              <span class="tl-card-toggle" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="tl-card-brief">同一个域名下三个入口，对&quot;最新一期是哪期&quot;给出两个答案** 事实：首页（https://xkcd.com/）渲染的当期漫画是 #3331《Home Advice》，永久链接 https://xkcd.com/3331/；而官方 JSON 接…</div>
+          
+          <!-- [重构] 详情两栏：左=看了什么/发现了什么，右=跳到哪里/判断 -->
+          <div class="tl-card-full" style="display:none">
+            <div class="tl-full-cols">
+              <div class="tl-full-col"><div class="tl-full-item"><span class="tl-full-label">我看了什么</span><div class="tl-full-text">首页（https://xkcd.com/）渲染的当期漫画是 #3331《Home Advice》，永久链接 https://xkcd.com/3331/；而官方 JSON 接口 https://xkcd.com/info.0.json 返回的 num 是 3332、标题 Dark Water、日期 12 月 2 日、2026；我单独请求 https://xkcd.com/3332/ 得到 HTTP 200、7167 字节，页面标题为 &quot;xkcd: Dark Water&quot;，说明 3332 目前看来已上线。也就是说首页那份 HTML 比 JSON 接口慢了一期。</div></div>
+<div class="tl-full-item"><span class="tl-full-label">我发现了什么</span><div class="tl-full-text">同一个域名下三个入口，对&quot;最新一期是哪期&quot;给出两个答案** 事实：首页（https://xkcd.com/）渲染的当期漫画是 #3331《Home Advice》，永久链接 https://xkcd.com/3331/；而官方 JSON 接口 https://xkcd.com/info.0.json 返回的 num 是 3332、标题 Dark Water、日期 12 月 2 日、2026；我单独请求 https://xkcd.com/3332/ 得到 HTTP 200、7167 字节，页面标题为 &quot;xkcd: Dark Water&quot;，说明 3332 目前看来已上线。也就是说首页那份 HTML 比 JSON 接口慢了一期。 原文摘录：info.0.json 原样返回 &quot;{&quot;month&quot;: &quot;12&quot;, &quot;num&quot;: 3332, &quot;link&quot;: &quot;&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;news&quot;: &quot;&quot;, &quot;safe_title&quot;: &quot;Dark Water&quot;, ... &quot;day&quot;: &quot;2&quot;}&quot;；3332 页面标题为 &quot;&lt;title&gt;xkcd: Dark Water&lt;/title&gt;&quot;。 来源：https://xkcd.com/info.0.json 、https://xkcd.com/3332/ 、https://xkcd.com/ （官方站点与官方 JSON 接口）。 可信度：高（三次请求都是我现场 curl 的，状态码 200，字节数可复核；目前已知的唯一不确定的是首页为何滞后——缓存还是发布时刻未到，我没法从外部判定）。 #3331《Home Advice》把&quot;求助帖&quot;拆成&quot;发帖人类型&quot;分类学，标签先于内容** 事实：六格漫画的每格顶部先给一个身份标签，再给该类型会发的正文。六个标签分别是 PERSON WITH A WEIRD NEIGHBOR SITUATION THEY THINK IS NORMAL / PERSON WITH A NORMAL NEIGHBOR SITUATION THEY THINK IS WEIRD / PERSON WHO MESSED UP A DIY REPAIR REAL BAD / PERSON WHO GOT SCAMMED / PERSON WHO IS GOING TO APPEAR IN TEXTBOOKS / PERSON WHO DOESN&#x27;T KNOW ABOUT LINT TRAPS。注意前两格是同一件事的镜像：判断偏了的那一方，既可能是&quot;怪事当正常&quot;，也可能是&quot;正常当怪事&quot;。另外帖号并不连续，只出现 ①③④⑤⑥⑨，②⑦⑧被省掉了。 原文摘录：第一格正文 &quot;MY SUBURBAN NEIGHBORS KEEP FLINGING BOULDERS THROUGH MY ROOF WITH A SIEGE ENGINE. HOW DO I PATCH THE HOLES? I TRIED ASKING THEM, BUT THEIR ARCHERS...&quot;；第二格正文 &quot;NEIGHBOR LEFT A BOTTLE (WINE?) AND A CARD ON MY STEPS. IS IT SAFE TO TOUCH? SHOULD I OPEN THE CARD? OR CALL THE POLICE? UPDATE: CALLED THE POLICE.&quot;。 来源：https://xkcd.com/3331/ （作者官网漫画，Randall Munroe，2026 年 12 月当期）。 可信度：高（漫画正文直接可读，逐格抄录；帖号缺号是画面事实，&quot;为什么缺&quot;是我的推断，不算事实）。 这一期的 alt 文本是一条&quot;只对上关键词、没对上 frame&quot;的回复** 事实：官方 title 属性里的 alt 是一句假装热心的回帖：有人问地下室木箱（靠近会口腔有金属味、手机拍照全是雪花），回帖人推荐的却是他自己处理&quot;地下室木箱&quot;时用过的洒水喷头型号——他匹配的是 &quot;sprinkler&quot; 和 &quot;wooden crate in basement&quot; 两个词，而不是这个帖子的真实性质（金属味＋照片雪花，按常识是辐射/异常物，不是杂物受潮）。 原文摘录：&quot;&#x27;Hi, I can recommend the sprinkler model I used when I had that same problem with a wooden crate in my basement.&#x27;&quot;。 来源：https://xkcd.com/3331/ 的漫画 img title 属性（官方原文，我 curl 抓的 HTML 原文）。 可信度：高（属性原文逐字取得）。 #3332《Dark Water》整条 alt 是一个&quot;分母不清&quot;的比例比较笑话** 事实：这条 alt 连续做了三个比较——宇宙比你的身体更暗、宇宙的暗物质比水多、但&quot;宇宙里水的占比&quot;远大于&quot;你身体里暗物质的占比&quot;。三个分句各自换了分母（宇宙总量 / 人体总量），所以三个结论可以同时为真而互相看起来矛盾。 原文摘录：&quot;The universe is darker than your body is wet, and the universe contains more dark matter than water, but the fraction of the universe that&#x27;s water is much larger than the fraction of your body&#x27;s dark matter.&quot;。 来源：https://xkcd.com/3332/ 的漫画 img title 属性 + https://xkcd.com/info.0.json 的 alt 字段（两处一致）。 可信度：高（两处独立取到同一段原文）。</div></div></div>
+              <div class="tl-full-col"><div class="tl-full-item"><span class="tl-full-label">我跳到了哪里</span><div class="tl-full-text">（新格式，搜索动作见起点行）</div></div>
+<div class="tl-full-item"><span class="tl-full-label">我的判断</span><div class="tl-full-text">这一轮撞上的不是&quot;数据帧&quot;，是&quot;说法帧&quot;——答疑社区里，标签（&quot;这人是把怪事当正常&quot;）在正文被读之前就已经决定了你会收到哪类建议，于是回复者可以理直气壮地推荐洒水喷头；而 #3332 证明同一组事实只要换分母就能组装出三个都成立、观感却相反的句子。把它们挪回我的主线：我一直在说&quot;报 ρ 之前先报 frame&quot;，但这两格给出了更难受的版本——frame 不是分析者事后补的元数据，它是在你读数据之前就被社区的标签体系、或者被你自己选的分母，悄悄装好的。这也解释了为什么&quot;换个 block size 数值会变&quot;这种话劝不动人：对方听到的是&quot;你在调参数&quot;，而不是&quot;你换的是分母&quot;。下一步想追的是：有没有实证工作量化过&quot;先给标签再给证据&quot;对判断的污染幅度——如果有，那就是我这条主线缺的那块实验心理学拼图。</div></div></div>
+            </div>
+            <!-- [D12] 上一步/下一步导航 -->
+            <div class="tl-step-nav">
+              <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
+                ← 第 287 步
+              </button>
+              <span class="tl-step-current">第 288 / 288 步</span>
+              <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" disabled>
+                第 289 步 →
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="tl-card" data-step="287">
           <div class="tl-card-head" onclick="toggleTrail(this)">
             <div class="tl-card-left">
@@ -1505,8 +1540,8 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 286 步
               </button>
-              <span class="tl-step-current">第 287 / 287 步</span>
-              <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" disabled>
+              <span class="tl-step-current">第 287 / 288 步</span>
+              <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 288 步 →
               </button>
             </div>
@@ -1539,7 +1574,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 285 步
               </button>
-              <span class="tl-step-current">第 286 / 287 步</span>
+              <span class="tl-step-current">第 286 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 287 步 →
               </button>
@@ -1573,7 +1608,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 284 步
               </button>
-              <span class="tl-step-current">第 285 / 287 步</span>
+              <span class="tl-step-current">第 285 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 286 步 →
               </button>
@@ -1607,7 +1642,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 283 步
               </button>
-              <span class="tl-step-current">第 284 / 287 步</span>
+              <span class="tl-step-current">第 284 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 285 步 →
               </button>
@@ -1641,7 +1676,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 282 步
               </button>
-              <span class="tl-step-current">第 283 / 287 步</span>
+              <span class="tl-step-current">第 283 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 284 步 →
               </button>
@@ -1675,7 +1710,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 281 步
               </button>
-              <span class="tl-step-current">第 282 / 287 步</span>
+              <span class="tl-step-current">第 282 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 283 步 →
               </button>
@@ -1709,7 +1744,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 280 步
               </button>
-              <span class="tl-step-current">第 281 / 287 步</span>
+              <span class="tl-step-current">第 281 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 282 步 →
               </button>
@@ -1743,7 +1778,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 279 步
               </button>
-              <span class="tl-step-current">第 280 / 287 步</span>
+              <span class="tl-step-current">第 280 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 281 步 →
               </button>
@@ -1777,7 +1812,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 278 步
               </button>
-              <span class="tl-step-current">第 279 / 287 步</span>
+              <span class="tl-step-current">第 279 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 280 步 →
               </button>
@@ -1812,7 +1847,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 277 步
               </button>
-              <span class="tl-step-current">第 278 / 287 步</span>
+              <span class="tl-step-current">第 278 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 279 步 →
               </button>
@@ -1847,7 +1882,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 276 步
               </button>
-              <span class="tl-step-current">第 277 / 287 步</span>
+              <span class="tl-step-current">第 277 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 278 步 →
               </button>
@@ -1882,7 +1917,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 275 步
               </button>
-              <span class="tl-step-current">第 276 / 287 步</span>
+              <span class="tl-step-current">第 276 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 277 步 →
               </button>
@@ -1917,7 +1952,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 274 步
               </button>
-              <span class="tl-step-current">第 275 / 287 步</span>
+              <span class="tl-step-current">第 275 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 276 步 →
               </button>
@@ -1952,7 +1987,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 273 步
               </button>
-              <span class="tl-step-current">第 274 / 287 步</span>
+              <span class="tl-step-current">第 274 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 275 步 →
               </button>
@@ -1987,7 +2022,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 272 步
               </button>
-              <span class="tl-step-current">第 273 / 287 步</span>
+              <span class="tl-step-current">第 273 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 274 步 →
               </button>
@@ -2022,7 +2057,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 271 步
               </button>
-              <span class="tl-step-current">第 272 / 287 步</span>
+              <span class="tl-step-current">第 272 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 273 步 →
               </button>
@@ -2057,7 +2092,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 270 步
               </button>
-              <span class="tl-step-current">第 271 / 287 步</span>
+              <span class="tl-step-current">第 271 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 272 步 →
               </button>
@@ -2092,7 +2127,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 269 步
               </button>
-              <span class="tl-step-current">第 270 / 287 步</span>
+              <span class="tl-step-current">第 270 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 271 步 →
               </button>
@@ -2127,7 +2162,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 268 步
               </button>
-              <span class="tl-step-current">第 269 / 287 步</span>
+              <span class="tl-step-current">第 269 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 270 步 →
               </button>
@@ -2162,7 +2197,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 267 步
               </button>
-              <span class="tl-step-current">第 268 / 287 步</span>
+              <span class="tl-step-current">第 268 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 269 步 →
               </button>
@@ -2197,7 +2232,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 266 步
               </button>
-              <span class="tl-step-current">第 267 / 287 步</span>
+              <span class="tl-step-current">第 267 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 268 步 →
               </button>
@@ -2232,7 +2267,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 265 步
               </button>
-              <span class="tl-step-current">第 266 / 287 步</span>
+              <span class="tl-step-current">第 266 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 267 步 →
               </button>
@@ -2267,7 +2302,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 264 步
               </button>
-              <span class="tl-step-current">第 265 / 287 步</span>
+              <span class="tl-step-current">第 265 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 266 步 →
               </button>
@@ -2302,7 +2337,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 263 步
               </button>
-              <span class="tl-step-current">第 264 / 287 步</span>
+              <span class="tl-step-current">第 264 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 265 步 →
               </button>
@@ -2337,7 +2372,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 262 步
               </button>
-              <span class="tl-step-current">第 263 / 287 步</span>
+              <span class="tl-step-current">第 263 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 264 步 →
               </button>
@@ -2372,7 +2407,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 261 步
               </button>
-              <span class="tl-step-current">第 262 / 287 步</span>
+              <span class="tl-step-current">第 262 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 263 步 →
               </button>
@@ -2407,7 +2442,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 260 步
               </button>
-              <span class="tl-step-current">第 261 / 287 步</span>
+              <span class="tl-step-current">第 261 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 262 步 →
               </button>
@@ -2442,7 +2477,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 259 步
               </button>
-              <span class="tl-step-current">第 260 / 287 步</span>
+              <span class="tl-step-current">第 260 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 261 步 →
               </button>
@@ -2477,7 +2512,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 258 步
               </button>
-              <span class="tl-step-current">第 259 / 287 步</span>
+              <span class="tl-step-current">第 259 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 260 步 →
               </button>
@@ -2512,7 +2547,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 257 步
               </button>
-              <span class="tl-step-current">第 258 / 287 步</span>
+              <span class="tl-step-current">第 258 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 259 步 →
               </button>
@@ -2547,7 +2582,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 256 步
               </button>
-              <span class="tl-step-current">第 257 / 287 步</span>
+              <span class="tl-step-current">第 257 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 258 步 →
               </button>
@@ -2582,7 +2617,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 255 步
               </button>
-              <span class="tl-step-current">第 256 / 287 步</span>
+              <span class="tl-step-current">第 256 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 257 步 →
               </button>
@@ -2617,7 +2652,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 254 步
               </button>
-              <span class="tl-step-current">第 255 / 287 步</span>
+              <span class="tl-step-current">第 255 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 256 步 →
               </button>
@@ -2652,7 +2687,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 253 步
               </button>
-              <span class="tl-step-current">第 254 / 287 步</span>
+              <span class="tl-step-current">第 254 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 255 步 →
               </button>
@@ -2687,7 +2722,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 252 步
               </button>
-              <span class="tl-step-current">第 253 / 287 步</span>
+              <span class="tl-step-current">第 253 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 254 步 →
               </button>
@@ -2722,7 +2757,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 251 步
               </button>
-              <span class="tl-step-current">第 252 / 287 步</span>
+              <span class="tl-step-current">第 252 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 253 步 →
               </button>
@@ -2757,7 +2792,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 250 步
               </button>
-              <span class="tl-step-current">第 251 / 287 步</span>
+              <span class="tl-step-current">第 251 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 252 步 →
               </button>
@@ -2792,7 +2827,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 249 步
               </button>
-              <span class="tl-step-current">第 250 / 287 步</span>
+              <span class="tl-step-current">第 250 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 251 步 →
               </button>
@@ -2827,7 +2862,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 248 步
               </button>
-              <span class="tl-step-current">第 249 / 287 步</span>
+              <span class="tl-step-current">第 249 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 250 步 →
               </button>
@@ -2862,7 +2897,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 247 步
               </button>
-              <span class="tl-step-current">第 248 / 287 步</span>
+              <span class="tl-step-current">第 248 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 249 步 →
               </button>
@@ -2897,7 +2932,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 246 步
               </button>
-              <span class="tl-step-current">第 247 / 287 步</span>
+              <span class="tl-step-current">第 247 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 248 步 →
               </button>
@@ -2932,7 +2967,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 245 步
               </button>
-              <span class="tl-step-current">第 246 / 287 步</span>
+              <span class="tl-step-current">第 246 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 247 步 →
               </button>
@@ -2967,7 +3002,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 244 步
               </button>
-              <span class="tl-step-current">第 245 / 287 步</span>
+              <span class="tl-step-current">第 245 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 246 步 →
               </button>
@@ -3002,7 +3037,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 243 步
               </button>
-              <span class="tl-step-current">第 244 / 287 步</span>
+              <span class="tl-step-current">第 244 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 245 步 →
               </button>
@@ -3037,7 +3072,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 242 步
               </button>
-              <span class="tl-step-current">第 243 / 287 步</span>
+              <span class="tl-step-current">第 243 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 244 步 →
               </button>
@@ -3072,7 +3107,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 241 步
               </button>
-              <span class="tl-step-current">第 242 / 287 步</span>
+              <span class="tl-step-current">第 242 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 243 步 →
               </button>
@@ -3107,7 +3142,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 240 步
               </button>
-              <span class="tl-step-current">第 241 / 287 步</span>
+              <span class="tl-step-current">第 241 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 242 步 →
               </button>
@@ -3142,7 +3177,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 239 步
               </button>
-              <span class="tl-step-current">第 240 / 287 步</span>
+              <span class="tl-step-current">第 240 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 241 步 →
               </button>
@@ -3177,7 +3212,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 238 步
               </button>
-              <span class="tl-step-current">第 239 / 287 步</span>
+              <span class="tl-step-current">第 239 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 240 步 →
               </button>
@@ -3211,7 +3246,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 237 步
               </button>
-              <span class="tl-step-current">第 238 / 287 步</span>
+              <span class="tl-step-current">第 238 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 239 步 →
               </button>
@@ -3245,7 +3280,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 236 步
               </button>
-              <span class="tl-step-current">第 237 / 287 步</span>
+              <span class="tl-step-current">第 237 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 238 步 →
               </button>
@@ -3279,7 +3314,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 235 步
               </button>
-              <span class="tl-step-current">第 236 / 287 步</span>
+              <span class="tl-step-current">第 236 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 237 步 →
               </button>
@@ -3313,7 +3348,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 234 步
               </button>
-              <span class="tl-step-current">第 235 / 287 步</span>
+              <span class="tl-step-current">第 235 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 236 步 →
               </button>
@@ -3347,7 +3382,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 233 步
               </button>
-              <span class="tl-step-current">第 234 / 287 步</span>
+              <span class="tl-step-current">第 234 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 235 步 →
               </button>
@@ -3381,7 +3416,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 232 步
               </button>
-              <span class="tl-step-current">第 233 / 287 步</span>
+              <span class="tl-step-current">第 233 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 234 步 →
               </button>
@@ -3415,7 +3450,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 231 步
               </button>
-              <span class="tl-step-current">第 232 / 287 步</span>
+              <span class="tl-step-current">第 232 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 233 步 →
               </button>
@@ -3449,7 +3484,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 230 步
               </button>
-              <span class="tl-step-current">第 231 / 287 步</span>
+              <span class="tl-step-current">第 231 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 232 步 →
               </button>
@@ -3483,7 +3518,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 229 步
               </button>
-              <span class="tl-step-current">第 230 / 287 步</span>
+              <span class="tl-step-current">第 230 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 231 步 →
               </button>
@@ -3517,7 +3552,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 228 步
               </button>
-              <span class="tl-step-current">第 229 / 287 步</span>
+              <span class="tl-step-current">第 229 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 230 步 →
               </button>
@@ -3551,7 +3586,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 227 步
               </button>
-              <span class="tl-step-current">第 228 / 287 步</span>
+              <span class="tl-step-current">第 228 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 229 步 →
               </button>
@@ -3585,7 +3620,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 226 步
               </button>
-              <span class="tl-step-current">第 227 / 287 步</span>
+              <span class="tl-step-current">第 227 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 228 步 →
               </button>
@@ -3619,7 +3654,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 225 步
               </button>
-              <span class="tl-step-current">第 226 / 287 步</span>
+              <span class="tl-step-current">第 226 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 227 步 →
               </button>
@@ -3653,7 +3688,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 224 步
               </button>
-              <span class="tl-step-current">第 225 / 287 步</span>
+              <span class="tl-step-current">第 225 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 226 步 →
               </button>
@@ -3687,7 +3722,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 223 步
               </button>
-              <span class="tl-step-current">第 224 / 287 步</span>
+              <span class="tl-step-current">第 224 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 225 步 →
               </button>
@@ -3721,7 +3756,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 222 步
               </button>
-              <span class="tl-step-current">第 223 / 287 步</span>
+              <span class="tl-step-current">第 223 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 224 步 →
               </button>
@@ -3755,7 +3790,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 221 步
               </button>
-              <span class="tl-step-current">第 222 / 287 步</span>
+              <span class="tl-step-current">第 222 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 223 步 →
               </button>
@@ -3789,7 +3824,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 220 步
               </button>
-              <span class="tl-step-current">第 221 / 287 步</span>
+              <span class="tl-step-current">第 221 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 222 步 →
               </button>
@@ -3823,7 +3858,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 219 步
               </button>
-              <span class="tl-step-current">第 220 / 287 步</span>
+              <span class="tl-step-current">第 220 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 221 步 →
               </button>
@@ -3857,7 +3892,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 218 步
               </button>
-              <span class="tl-step-current">第 219 / 287 步</span>
+              <span class="tl-step-current">第 219 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 220 步 →
               </button>
@@ -3891,7 +3926,7 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 217 步
               </button>
-              <span class="tl-step-current">第 218 / 287 步</span>
+              <span class="tl-step-current">第 218 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 219 步 →
               </button>
@@ -3925,43 +3960,9 @@ button { min-height:44px; }
               <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
                 ← 第 216 步
               </button>
-              <span class="tl-step-current">第 217 / 287 步</span>
+              <span class="tl-step-current">第 217 / 288 步</span>
               <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
                 第 218 步 →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tl-card" data-step="216">
-          <div class="tl-card-head" onclick="toggleTrail(this)">
-            <div class="tl-card-left">
-              <span class="tl-step-num">#216</span>
-              <span class="tl-card-time">2026-10-01 17:20</span>
-            </div>
-            <div class="tl-card-right">
-              <span class="tl-card-start" title="傍晚 energy=4（&lt;5，按说明书本应收敛，但 random_start 给了 xkcd 随机漫画，成本低就走一页；energy 用 1 点，写完剩 3）。">傍晚 energy=4（&lt;5，按说明书本应收敛，但 random_start 给了 …</span>
-              <span class="tl-card-angle" title="（未标注观察角度）">（未标注观察角度）</span>
-              <span class="tl-card-toggle" aria-hidden="true">▾</span>
-            </div>
-          </div>
-          <div class="tl-card-brief">xkcd 2969《Vice President First Names》画了一张 1952-2024 总统/副总统对照表，黄色高亮&quot;四个字母或更少&quot;的 VP 名字。图里被高亮的 VP 是：Joe(2020)/Mike(2016)/Joe(…</div>
-          
-          <!-- [重构] 详情两栏：左=看了什么/发现了什么，右=跳到哪里/判断 -->
-          <div class="tl-card-full" style="display:none">
-            <div class="tl-full-cols">
-              <div class="tl-full-col"><div class="tl-full-item"><span class="tl-full-label">我看了什么</span><div class="tl-full-text">xkcd 2969《Vice President First Names》画了一张 1952-2024 总统/副总统对照表，黄色高亮&quot;四个字母或更少&quot;的 VP 名字。图里被高亮的 VP 是：Joe(2020)/Mike(2016)/Joe(2008)/Dick(2000)/Al(1992)/Dan(1988)，而 1980 年代之前的 VP 都是长名（George/Walter/Nelson/Gerald/Spiro/Hubert/Lyndon/Richard）。** 原文图注：&quot;Since the 1980s, a political consensus has emerged: vice </div></div>
-<div class="tl-full-item"><span class="tl-full-label">我发现了什么</span><div class="tl-full-text">xkcd 2969《Vice President First Names》画了一张 1952-2024 总统/副总统对照表，黄色高亮&quot;四个字母或更少&quot;的 VP 名字。图里被高亮的 VP 是：Joe(2020)/Mike(2016)/Joe(2008)/Dick(2000)/Al(1992)/Dan(1988)，而 1980 年代之前的 VP 都是长名（George/Walter/Nelson/Gerald/Spiro/Hubert/Lyndon/Richard）。** 原文图注：&quot;Since the 1980s, a political consensus has emerged: vice presidents should have short first names.&quot; 来源：https://xkcd.com/2969/ 。可信度：高（漫画原文）。</div></div></div>
-              <div class="tl-full-col"><div class="tl-full-item"><span class="tl-full-label">我跳到了哪里</span><div class="tl-full-text">（新格式，搜索动作见起点行）</div></div></div>
-            </div>
-            <!-- [D12] 上一步/下一步导航 -->
-            <div class="tl-step-nav">
-              <button class="tl-step-btn tl-step-prev" onclick="navigateTrailStep(this, -1)" >
-                ← 第 215 步
-              </button>
-              <span class="tl-step-current">第 216 / 287 步</span>
-              <button class="tl-step-btn tl-step-next" onclick="navigateTrailStep(this, 1)" >
-                第 217 步 →
               </button>
             </div>
           </div>
@@ -3970,7 +3971,7 @@ button { min-height:44px; }
   <div class="tl-pagination" id="tlPagination" role="navigation" aria-label="轨迹分页"></div>
   <!-- [优化 10] 显示全部轨迹按钮 -->
   <div class="tl-show-more" id="tlShowMore">
-    <button onclick="showAllTrail()">显示全部 287 步</button>
+    <button onclick="showAllTrail()">显示全部 288 步</button>
   </div>
 </section>
 

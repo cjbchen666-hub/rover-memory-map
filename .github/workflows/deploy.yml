@@ -1,12 +1,14 @@
 name: Deploy Rover Memory Map to GitHub Pages
-# C9 fix: TreeWalker text nodes for first-person annotation
-# snapshot refresh 2026-12-04 Beijing
+# 2026-12-24 fix: 快照拉取改为全量校验，任何一条失败即整步报错退出
+#   旧行为：curl 失败 → 静默 cp 仓库里的旧文件（旧 build_site.py 会崩、旧数据会重新发布 20 天前的地图）
+#   新行为：7 条短链逐条下载 + sha256 校验，失败项一次性列全后 exit 1，不产出站点
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/deploy.yml'
       - 'build_site.py'
+      - 'check_snapshot.py'
       - 'state.json'
       - 'memory.md'
       - 'trail.md'
@@ -23,20 +25,20 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BS_URL: https://aka.doubaocdn.com/s/M00V32nNTm
+  BS_URL: https://aka.doubaocdn.com/s/wj07PDsHSw
   BS_SHA: 6af0965f767f93f1588d2944b9568c8b2d750a9a97ceae8980e5cb98193534bf
-  CONSOLIDATE_URL: https://aka.doubaocdn.com/s/hH0urKd4yp
+  CONSOLIDATE_URL: https://aka.doubaocdn.com/s/Z7Sv20I7O4
   CONSOLIDATE_SHA: 16ddc09a1efc4a659fdba1286b0a36f816c1e68a34cb0c3352d54f63bea758b5
-  MEM_URL: https://aka.doubaocdn.com/s/OiXfUtCEBq
-  MEM_SHA: f1552438b3e7a3a457e0c8df081ba7269591b1704d9179dacc1dbd77e12db6bb
-  TRAIL_URL: https://aka.doubaocdn.com/s/s0PopIA7Pg
-  TRAIL_SHA: 3dbbb5ef00d68b51fae25477af6931e2ca974a64c4fb2bd1bedca4af750a8bef
-  STATE_URL: https://aka.doubaocdn.com/s/X6l5bJWzK6
-  STATE_SHA: 6ff20e3725f13e1c0322bb6d5bc232f470122ee1aa76dd6c73bc8081325d766c
-  RPT_URL: https://aka.doubaocdn.com/s/UGOMI2vwvZ
-  RPT_SHA: 46ba3f48083bf3eda5a9de3dbc11d9e663bfb141fc43b55e1c42b931746d262c
-  BELIEFS_URL: https://aka.doubaocdn.com/s/XIli34HrOZ
+  BELIEFS_URL: https://aka.doubaocdn.com/s/dseDd2hJqC
   BELIEFS_SHA: 0ccda4b272d9e358636e27bddfd6f47b702d7f3f16d0492739da49e0d79104bf
+  MEM_URL: https://aka.doubaocdn.com/s/T7nputnOii
+  MEM_SHA: f1552438b3e7a3a457e0c8df081ba7269591b1704d9179dacc1dbd77e12db6bb
+  TRAIL_URL: https://aka.doubaocdn.com/s/ao2CxNExOn
+  TRAIL_SHA: 3dbbb5ef00d68b51fae25477af6931e2ca974a64c4fb2bd1bedca4af750a8bef
+  STATE_URL: https://aka.doubaocdn.com/s/Rj4mE5L7rf
+  STATE_SHA: 890fee371ea60c0bbcd96af66c2c318e758be204137ae433d0b557903a9e827a
+  RPT_URL: https://aka.doubaocdn.com/s/yVEL4lyoSq
+  RPT_SHA: 46ba3f48083bf3eda5a9de3dbc11d9e663bfb141fc43b55e1c42b931746d262c
 
 jobs:
   build:
@@ -45,89 +47,73 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare directory structure
+      - name: Fetch all snapshots (strict verify, no silent fallback)
         run: |
-          mkdir -p rover/web/reports
-          ls -la
+          set -uo pipefail
+          mkdir -p rover/web/reports rover/web/vendor
+          : > /tmp/fail.txt
+          fail=0
 
-      - name: Fetch build_site.py (snapshot, fallback to repo)
-        run: |
-          if curl -fsSL -A "Mozilla/5.0" "$BS_URL" -o rover/web/build_site.py && echo "$BS_SHA  rover/web/build_site.py" | sha256sum -c - >/dev/null 2>&1; then
-            echo "build_site.py OK ($(wc -c < rover/web/build_site.py) bytes)"
-          else
-            echo "snapshot failed, fallback repo"
-            cp build_site.py rover/web/build_site.py 2>/dev/null || true
-          fi
-
-      - name: Fetch data files (snapshot, fallback to repo)
-        run: |
           fetch() {
-            local url="$1" sha="$2" out="$3" repo="${4:-}"
-            if curl -fsSL -A "Mozilla/5.0" "$url" -o "$out" && echo "$sha  $out" | sha256sum -c - >/dev/null 2>&1; then
-              echo "OK  $out ($(wc -c < "$out") bytes)"
-            else
-              if [ -n "$repo" ] && [ -f "$repo" ]; then
-                cp "$repo" "$out"; echo "FB  $out <- $repo"
-              else
-                echo "ERR $out no fallback"
-              fi
+            local name="$1" url="$2" want="$3" out="$4"
+            if ! curl -fsSL -A "Mozilla/5.0" --max-time 180 "$url" -o "$out"; then
+              echo "::error title=${name} 短链不可达::${url}"
+              echo "FAIL  ${name}  不可达" >> /tmp/fail.txt
+              fail=1; return 0
             fi
+            local got
+            got="$(sha256sum "$out" | awk '{print $1}')"
+            if [ "$got" != "$want" ]; then
+              echo "::error title=${name} 哈希不符::期望 ${want} 实得 ${got}"
+              echo "FAIL  ${name}  哈希不符（期望 ${want:0:12} 实得 ${got:0:12}）" >> /tmp/fail.txt
+              fail=1; return 0
+            fi
+            echo "OK    ${name}  $(wc -c < "$out") bytes"
           }
-          fetch "$MEM_URL" "$MEM_SHA" rover/memory.md memory.md
-          fetch "$TRAIL_URL" "$TRAIL_SHA" rover/trail.md trail.md
-          fetch "$STATE_URL" "$STATE_SHA" rover/state.json state.json
 
-      - name: Fetch and extract reports archive (snapshot, fallback to repo)
-        run: |
-          if curl -fsSL -A "Mozilla/5.0" "$RPT_URL" -o /tmp/reports.tar.gz && echo "$RPT_SHA  /tmp/reports.tar.gz" | sha256sum -c - >/dev/null 2>&1; then
-            tar xzf /tmp/reports.tar.gz -C rover/web/
-            echo "reports OK: $(ls rover/web/reports/ | wc -l) files"
-          else
-            echo "reports snapshot failed, fallback repo"
-            cp reports/*.md rover/web/reports/ 2>/dev/null || true
-          fi
-          echo "=== rover/web/ directory ==="
-          ls -la rover/web/
+          fetch BS          "$BS_URL"          "$BS_SHA"          rover/web/build_site.py
+          fetch CONSOLIDATE "$CONSOLIDATE_URL" "$CONSOLIDATE_SHA" rover/web/consolidate.py
+          fetch BELIEFS     "$BELIEFS_URL"     "$BELIEFS_SHA"     rover/web/beliefs.json
+          fetch MEM         "$MEM_URL"         "$MEM_SHA"         rover/memory.md
+          fetch TRAIL       "$TRAIL_URL"       "$TRAIL_SHA"       rover/trail.md
+          fetch STATE       "$STATE_URL"       "$STATE_SHA"       rover/state.json
+          fetch RPT         "$RPT_URL"         "$RPT_SHA"         /tmp/reports.tar.gz
 
-      - name: Fetch beliefs.json (snapshot with manual beliefs/tensions, fallback to empty)
-        run: |
-          if curl -fsSL -A "Mozilla/5.0" "$BELIEFS_URL" -o rover/web/beliefs.json && echo "$BELIEFS_SHA  rover/web/beliefs.json" | sha256sum -c - >/dev/null 2>&1; then
-            echo "beliefs.json OK ($(wc -c < rover/web/beliefs.json) bytes)"
-            python3 -c "import json; d=json.load(open('rover/web/beliefs.json')); print(f'  beliefs={len(d.get(\"beliefs\",[]))} tensions={len(d.get(\"tensions\",[]))}')"
-          else
-            echo "WARNING: beliefs.json snapshot failed, creating empty"
-            echo '{"beliefs": [], "tensions": []}' > rover/web/beliefs.json
+          if [ "$fail" -ne 0 ]; then
+            echo
+            echo "================ 快照链路体检未通过 ================"
+            cat /tmp/fail.txt
+            echo "==================================================="
+            echo "处理：重新上传对应文件到 aka，用新短链与新 sha256 更新 deploy.yml 后重推。"
+            echo "本地可先跑：python3 check_snapshot.py .github/workflows/deploy.yml --code"
+            exit 1
           fi
 
-      - name: Fetch consolidate.py (belief settlement)
-        run: |
-          if curl -fsSL -A "Mozilla/5.0" "$CONSOLIDATE_URL" -o rover/web/consolidate.py && echo "$CONSOLIDATE_SHA  rover/web/consolidate.py" | sha256sum -c - >/dev/null 2>&1; then
-            echo "consolidate.py OK ($(wc -c < rover/web/consolidate.py) bytes)"
-          else
-            echo "consolidate.py snapshot failed, skip belief settlement"
+          tar xzf /tmp/reports.tar.gz -C rover/web/
+          n="$(ls rover/web/reports/ | wc -l)"
+          echo "reports extracted: ${n} files"
+          if [ "$n" -eq 0 ]; then
+            echo "::error title=reports 为空::压缩包解出 0 个报告"
+            exit 1
           fi
 
       - name: Run belief settlement (consolidate.py)
         run: |
-          if [ -f rover/web/consolidate.py ]; then
-            cd rover/web && python3 consolidate.py || echo "consolidate.py failed, continue with existing beliefs"
-          else
-            echo "consolidate.py not found, skip"
-          fi
+          cd rover/web && python3 consolidate.py || echo "consolidate.py failed, continue with existing beliefs"
 
       - name: Fetch ECharts (local vendor, P0-1)
         run: |
-          mkdir -p rover/web/vendor
-          if curl -fsSL -A "Mozilla/5.0" "https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" -o rover/web/vendor/echarts.min.js; then
+          if curl -fsSL -A "Mozilla/5.0" --max-time 120 "https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" -o rover/web/vendor/echarts.min.js; then
             echo "echarts.min.js OK ($(wc -c < rover/web/vendor/echarts.min.js) bytes)"
           else
-            echo "WARNING: echarts download failed, map will not render"
+            echo "::warning title=ECharts 下载失败::地图将无法渲染"
           fi
 
       - name: Build site
         run: |
           python3 rover/web/build_site.py
-          ls -la rover/web/index.html rover/web/data.json rover/web/vendor/
+          ls -la rover/web/index.html rover/web/data.json
+          python3 -c "import json;d=json.load(open('rover/web/data.json'));print('snapshot_time =',d['snapshot_time']);print('stats =',d['stats'])"
 
       - name: Commit index.html back to repo root (branch-based Pages fallback)
         run: |

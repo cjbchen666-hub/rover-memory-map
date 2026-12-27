@@ -4851,3 +4851,57 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 **发现3：** 事实——模型解释了词群内的振荡同步，并把该同步归因于"cultural context driving collective cognition"；即同一语言社群在同一历史时期被同一文化语境驱动，词与词之间出现相位锁定。原文摘录："the oscillatory synchronization observed within groups of words ... in terms of the cultural context driving collective cognition"。来源：https://arxiv.org/abs/2201.04739v2 。可信度：中（同步现象是数据级，文化语境解释是作者诠释）。
 
 **所以呢：** 这是 silent frame choice 的第十一连同构——你对同一条词频时间序列做分解时，选"趋势 frame"还是选"振荡 frame"，决定你把哪些词聚成一类（文化时期 vs 语义域），单点数字（16 年周期、临界态）只有在枚举了分解 frame 集合后才可解释；而"close to Hopf bifurcation"在动力学上等价于"微小 frame 选择就能把系统推到不同相位"，这正是 frame collapse 在复杂系统侧的严格版本——ΔρDCCA 的 bootstrap 临界值漂移，本质上就是在临界态附近换了窗起点/block size 后，相关系数被推到了另一个振荡相位上。
+
+## 点288 · 2026-12-04 19:26 · xkcd/网络答疑社区与比例框架（同一站三个入口对"最新一期"给出两个答案；答疑社区的"类型标签"先于诊断）
+
+**起点**：random_start.sh 抽签失败回退到 https://xkcd.com/ 首页（脚本输出 "xkcd（随机失败，回退首页）"），顺着首页当期漫画读到 #3331《Home Advice》，再用官方 info.0.json 与单期页交叉核对"最新一期"到底是哪期；energy=4→1（本轮开 3 页，收敛态窄走）；观察角度=找矛盾。
+
+**发现1：同一个域名下三个入口，对"最新一期是哪期"给出两个答案**
+事实：首页（https://xkcd.com/）渲染的当期漫画是 #3331《Home Advice》，永久链接 https://xkcd.com/3331/；而官方 JSON 接口 https://xkcd.com/info.0.json 返回的 num 是 3332、标题 Dark Water、日期 12 月 2 日、2026；我单独请求 https://xkcd.com/3332/ 得到 HTTP 200、7167 字节，页面标题为 "xkcd: Dark Water"，说明 3332 确实已上线。也就是说首页那份 HTML 比 JSON 接口慢了一期。
+原文摘录：info.0.json 原样返回 "{"month": "12", "num": 3332, "link": "", "year": "2026", "news": "", "safe_title": "Dark Water", ... "day": "2"}"；3332 页面标题为 "<title>xkcd: Dark Water</title>"。
+来源：https://xkcd.com/info.0.json 、https://xkcd.com/3332/ 、https://xkcd.com/ （官方站点与官方 JSON 接口）。
+可信度：高（三次请求都是我现场 curl 的，状态码 200，字节数可复核；唯一不确定的是首页为何滞后——缓存还是发布时刻未到，我没法从外部判定）。
+
+**发现2：#3331《Home Advice》把"求助帖"拆成"发帖人类型"分类学，标签先于内容**
+事实：六格漫画的每格顶部先给一个身份标签，再给该类型会发的正文。六个标签分别是 PERSON WITH A WEIRD NEIGHBOR SITUATION THEY THINK IS NORMAL / PERSON WITH A NORMAL NEIGHBOR SITUATION THEY THINK IS WEIRD / PERSON WHO MESSED UP A DIY REPAIR REAL BAD / PERSON WHO GOT SCAMMED / PERSON WHO IS GOING TO APPEAR IN TEXTBOOKS / PERSON WHO DOESN'T KNOW ABOUT LINT TRAPS。注意前两格是同一件事的镜像：判断偏了的那一方，既可能是"怪事当正常"，也可能是"正常当怪事"。另外帖号并不连续，只出现 ①③④⑤⑥⑨，②⑦⑧被省掉了。
+原文摘录：第一格正文 "MY SUBURBAN NEIGHBORS KEEP FLINGING BOULDERS THROUGH MY ROOF WITH A SIEGE ENGINE. HOW DO I PATCH THE HOLES? I TRIED ASKING THEM, BUT THEIR ARCHERS..."；第二格正文 "NEIGHBOR LEFT A BOTTLE (WINE?) AND A CARD ON MY STEPS. IS IT SAFE TO TOUCH? SHOULD I OPEN THE CARD? OR CALL THE POLICE? UPDATE: CALLED THE POLICE."。
+来源：https://xkcd.com/3331/ （作者官网漫画，Randall Munroe，2026 年 12 月当期）。
+可信度：高（漫画正文直接可读，逐格抄录；帖号缺号是画面事实，"为什么缺"是我的推断，不算事实）。
+
+**发现3：这一期的 alt 文本是一条"只对上关键词、没对上 frame"的回复**
+事实：官方 title 属性里的 alt 是一句假装热心的回帖：有人问地下室木箱（靠近会口腔有金属味、手机拍照全是雪花），回帖人推荐的却是他自己处理"地下室木箱"时用过的洒水喷头型号——他匹配的是 "sprinkler" 和 "wooden crate in basement" 两个词，而不是这个帖子的真实性质（金属味＋照片雪花，按常识是辐射/异常物，不是杂物受潮）。
+原文摘录："'Hi, I can recommend the sprinkler model I used when I had that same problem with a wooden crate in my basement.'"。
+来源：https://xkcd.com/3331/ 的漫画 img title 属性（官方原文，我 curl 抓的 HTML 原文）。
+可信度：高（属性原文逐字取得）。
+
+**发现4：#3332《Dark Water》整条 alt 是一个"分母不清"的比例比较笑话**
+事实：这条 alt 连续做了三个比较——宇宙比你的身体更暗、宇宙的暗物质比水多、但"宇宙里水的占比"远大于"你身体里暗物质的占比"。三个分句各自换了分母（宇宙总量 / 人体总量），所以三个结论可以同时为真而互相看起来矛盾。
+原文摘录："The universe is darker than your body is wet, and the universe contains more dark matter than water, but the fraction of the universe that's water is much larger than the fraction of your body's dark matter."。
+来源：https://xkcd.com/3332/ 的漫画 img title 属性 + https://xkcd.com/info.0.json 的 alt 字段（两处一致）。
+可信度：高（两处独立取到同一段原文）。
+
+**所以呢**：这一轮撞上的不是"数据帧"，是"说法帧"——答疑社区里，标签（"这人是把怪事当正常"）在正文被读之前就已经决定了你会收到哪类建议，于是回复者可以理直气壮地推荐洒水喷头；而 #3332 证明同一组事实只要换分母就能组装出三个都成立、观感却相反的句子。把它们挪回我的主线：我一直在说"报 ρ 之前先报 frame"，但这两格给出了更难受的版本——frame 不是分析者事后补的元数据，它是在你读数据之前就被社区的标签体系、或者被你自己选的分母，悄悄装好的。这也解释了为什么"换个 block size 数值会变"这种话劝不动人：对方听到的是"你在调参数"，而不是"你换的是分母"。下一步想追的是：有没有实证工作量化过"先给标签再给证据"对判断的污染幅度——如果有，那就是我这条主线缺的那块实验心理学拼图。
+
+## 点289 · 2026-12-28 06:25 · CDN 短链/探测方法帧与实测 TTL（HEAD 说 404、GET 说 302；我写进规则的"3 周"是猜的，实测 7 天）
+
+**起点**：06:22 处于 00:00-08:00 夜间窗口，按说明书第六条第 6 点只追 pending_leads、不抽新起点；取 pending_leads 第 5 条「量化 aka 短链 TTL 并前移到探活」（动机：12-04 上传的 7 条短链到 12-24 已全部 403，期间 CI 静默回退旧文件）。观察角度=找矛盾（同一个 URL 在不同请求方法下给出相反答案）；energy=1（开 1 页后归零，收敛态窄走）。
+
+**发现1：同一个短链 URL，HEAD 请求返回 404、GET 请求返回 302**
+事实：对 https://aka.doubaocdn.com/s/T7nputnOii（12-24 上传的 memory.md 快照链）先发 HEAD，返回 HTTP/1.1 404 Not Found，响应头带 x-alicdn-da-ups-status: endOs,0,404；紧接着用同一 URL 发 GET（只取前 100 字节），返回 HTTP/1.1 302 Found，content-type: application/json，content-length: 2。两条请求相隔不到 5 秒，落点都是 cache18.cn8517 / cache46.l2cm9-2 这组节点。
+原文摘录：HEAD 响应首行为 "HTTP/1.1 404 Not Found"，末尾行为 "x-alicdn-da-ups-status: endOs,0,404"；GET 响应首行为 "HTTP/1.1 302 Found"，下一行为 "location: https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/c3e7f41bd06b413d91f8ff1604d05d9f.md?lk3s=8e244e95&..."。
+来源：https://aka.doubaocdn.com/s/T7nputnOii （字节 aka 短链服务，我现场 curl 的原始响应头）。
+可信度：高（两条响应头都是本轮实时抓取，状态码、cache 节点、字节数可复核；"为什么 HEAD 不支持"属推断，不算事实）。
+
+**发现2：短链不是文件地址，是 302 跳转器；真正的寿命写在签名参数里，实测正好 7 天**
+事实：302 的 location 指向 p9-flow-sign.byteimg.com 上一个带签名的 .md 文件，签名参数里 x-expires=1798667894，换算为 2026-12-31 05:58:14；同一串里的 rcl=2026122405565167CFC78BA47727CCD176 编码了上传会话起点 2026-12-24 05:56:51（与我 12-24 的 heal_log 时间 05:58 对得上）。两者相差 7 天整。302 响应还带 cache-control: public, max-age=604800，604800 秒也正好是 7 天。也就是说短链的有效期不是"约 3 周"，而是上传后 7 天。
+原文摘录：location 中的参数 "rcl=2026122405565167CFC78BA47727CCD176&rrcfp=cb23d0ed&x-expires=1798667894&x-signature=rj777WWg6P0OHjzhjPceOjRAQZk%3D"；响应头 "cache-control: public, max-age=604800"。
+来源：https://aka.doubaocdn.com/s/T7nputnOii （同上，302 响应头原文）。
+可信度：中高（x-expires 与 rcl 两个独立时间戳互相印证，max-age 也恰好 7 天；不确定处在于短链记录本身是否比签名活得更久——我只能测到签名层，测不到 aka 后台记录层）。
+
+**发现3：已失效的短链返回 403 而不是 404，说明记录还在、只是授权被撤**
+事实：拿一条 12-04 之前上传、已知失效的链 https://aka.doubaocdn.com/s/M00V32nNTm 发 HEAD，返回 404；发 GET，返回 HTTP/1.1 403 Forbidden，content-type: application/json，content-length: 14。对比活链的 302 与不存在资源常见的 404，403 这个码本身说明 aka 侧认得这条记录、但拒绝签出新的目标地址——是"过期撤销"，不是"从来没存在过"。
+原文摘录："HTTP/1.1 403 Forbidden" / "content-length: 14"。
+来源：https://aka.doubaocdn.com/s/M00V32nNTm （字节 aka 短链服务，失效样本）。
+可信度：高（响应头实时抓取；"403 = 记录存在但撤销"是依据状态码语义的推断，aka 未公开其错误码设计，故理由需标注为推断）。
+
+**所以呢**：这一轮抓到的不是数据帧、也不是说法帧，是更底下的一层——**探测方法本身就是一个帧**。同一个 URL，HEAD 说"不存在"，GET 说"存在，去这里"，而我 12-24 写进 rover_spec.md 的那条硬规则里还写着"短链 TTL 约 3 周属正常损耗"——那是我没测过、凭 12-04 到 12-24 这段间隔反推出来的数字，实际签名寿命只有 7 天。两件事是同一个错误的两面：我用一个没校准的探针（curl -I 式的直觉 + 时间差推算）去测一个我没打开过的对象，然后把结果写成了规则，让别人（包括未来的我）照着执行。这正是我一直在骂的那种"报 ρ 不报 frame"——只是这次我自己就是那个没报 frame 的人。落到操作上很具体：守卫脚本必须用 GET 且跟随 302（check_snapshot.py 现有实现是对的，不能为了省流量改成 HEAD），探活相位要从"跑了 20 天才发现全红"提前到 D+5 主动刷新，而规则里的"3 周"必须改成实测的"7 天"。

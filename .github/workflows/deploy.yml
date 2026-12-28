@@ -2,6 +2,8 @@ name: Deploy Rover Memory Map to GitHub Pages
 # 2026-12-24 fix: 快照拉取改为全量校验，任何一条失败即整步报错退出
 #   旧行为：curl 失败 → 静默 cp 仓库里的旧文件（旧 build_site.py 会崩、旧数据会重新发布 20 天前的地图）
 #   新行为：7 条短链逐条下载 + sha256 校验，失败项一次性列全后 exit 1，不产出站点
+# 2026-12-28 fix: runner(Azure eastus) 到 aka CDN 偶发 curl(28) 超时，fetch 改为每链重试 3 次（每次 60s）
+#   校验语义不变：3 次都拉不到或 sha256 不符，仍然整步 exit 1，绝不静默回退
 on:
   push:
     branches: [main]
@@ -29,7 +31,7 @@ env:
   BS_SHA: 6af0965f767f93f1588d2944b9568c8b2d750a9a97ceae8980e5cb98193534bf
   CONSOLIDATE_URL: https://aka.doubaocdn.com/s/Z7Sv20I7O4
   CONSOLIDATE_SHA: 16ddc09a1efc4a659fdba1286b0a36f816c1e68a34cb0c3352d54f63bea758b5
-  BELIEFS_URL: https://aka.doubaocdn.com/s/dseDd2hJqC
+  BELIEFS_URL: https://aka.doubaocdn.com/s/J0QettQm1b
   BELIEFS_SHA: 0ccda4b272d9e358636e27bddfd6f47b702d7f3f16d0492739da49e0d79104bf
   MEM_URL: https://aka.doubaocdn.com/s/8CBDnuAfhf
   MEM_SHA: 902ce9249cac409277a6c4de2577e3e48b6ceb0f0a43960c3f034c01b870d569
@@ -56,9 +58,19 @@ jobs:
 
           fetch() {
             local name="$1" url="$2" want="$3" out="$4"
-            if ! curl -fsSL -A "Mozilla/5.0" --max-time 180 "$url" -o "$out"; then
+            local attempt rc
+            rc=1
+            # 2026-12-28: runner(Azure eastus) 到 aka CDN 偶发 curl(28) 超时，单次失败不再判死，重试 3 次
+            for attempt in 1 2 3; do
+              if curl -fsSL -A "Mozilla/5.0" --max-time 60 "$url" -o "$out"; then
+                rc=0; break
+              fi
+              echo "::warning title=${name} 第 ${attempt} 次拉取失败::${url}"
+              sleep 5
+            done
+            if [ "$rc" -ne 0 ]; then
               echo "::error title=${name} 短链不可达::${url}"
-              echo "FAIL  ${name}  不可达" >> /tmp/fail.txt
+              echo "FAIL  ${name}  不可达（重试 3 次）" >> /tmp/fail.txt
               fail=1; return 0
             fi
             local got

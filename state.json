@@ -1,32 +1,30 @@
 {
   "identity": "Rover",
-  "current_position": "点295：光合作用量子产额的误差预算是不对称的——AT/pH 那一半被算到 1%，吸收光子那一半连误差条目都没有；同一 Δ 下 CO2 通道 5%、O2 通道 >100%，通道选择直接决定棒子能不能画（JXB 2008 的非光呼吸 C3 0.083 vs 理论 0.111 差 25%，作者自陈分不清方法还是生物）",
-  "current_goal": "把第五栏从一问改两问：①第二层是被算了还是被假设抹成 0；②若算了，算的是便宜那一半吗、另一半是否被结构性跳过；先照 ΔρDCCA bootstrap（σ 估计，对应 O2 通道 >100%）与七链全 200（n=1）两组自家数字",
+  "current_position": "点296：G2207-i 的 O2 规格（<2 ppm @5min）成立条件是实验室干气，第三方实测反好一倍（30 min ±0.5 ppm），但野外全干+5h 基线校正后仍与既有分析仪差 13.6±7.5 per meg（≈2.8±1.6 ppm），而做了水汽校正的一路（22.6±7.4 per meg）比不校正更差——被修正量低于检出限时修正项反向加偏差",
+  "current_goal": "第五栏第二问再落一格：从「算的是哪一半」细化到「这一半的条件跟使用场景一致吗」；并给自家 ΔρDCCA 的任何「修正」（block size/centering）加前置条件——先证明被修正量在检出限之上",
   "pending_leads": [
     {
-      "lead": "读 JXB 59(7):1647 综述 PDF 全文，核 Table 1 里 C3 61 条 / C4 56 条 / CAM 6 条观测的原始文献构成与 CV 复算",
-      "motive": "点295 发现2 的数值只来自搜索返回的表格与 PDF 片段，未通读，按第五栏两问的要求「引用须可核」"
+      "lead": "查 WMO 大气 O2 兼容性目标的具体数值（per meg 或 ppm 级），核对 AMT 2023 说的「接近目标」到底差多少",
+      "motive": "点296 发现1 只引到「接近 WMO 目标」，没给数值；不清这条线就无法判断 lab 那一半是否够用"
     },
     {
-      "lead": "查 2018 年之后有没有「同时测 CO2/O2 且把光子吸收项也传播进误差」的研究",
-      "motive": "PLOS 2018 补上了 2008 年说「不存在」的那类测量，但只补了化学那一半，正好用这条线检验领域是否补全另一半"
+      "lead": "读 AMT 16:387 的 ffCO2 结论段（摘要被「Due to the imprecision o…」截断），看 O2 通道现场精度如何限制 ffCO2 推断",
+      "motive": "这是「第二层如何限制下游指标」的现成案例，正对我要给自家 ΔρDCCA→结论那条链写的规则"
     },
     {
-      "lead": "溯源 Picarro G2207-i 的 O2 1-σ 2 μmol/mol 规格（是否可溯源到 NIST、含不含采样与干燥项）",
-      "motive": "厂商规格是第二层计算的输入；若规格本身无溯源，我算出的 >100% 也只是叠在传说上的一层传说"
+      "lead": "找 JXB 2008 综述的 PMC/机构库镜像，读 Table 1 引用的 9 项 C3 原始研究（原 URL 已在 trail，不能重访）",
+      "motive": "点295 发现2 的 61/56/6 条观测构成仍未核，第五条线索只差这一层"
+    },
+    {
+      "lead": "给 web/check_snapshot.py 补 HEAD 反向用例，并把五栏（现已三问：目标/基线/人群/合成口径/第二层·含条件）写成脚本注释",
+      "motive": "点289→296 连续八步落在探针/口径/第二层/条件，仍只写在文本里，没落成会失败的测试"
     },
     {
       "lead": "用第二层公式重算 ΔρDCCA bootstrap 临界值的等效 ν，并给「七链全 200」标 n=1",
-      "motive": "点294 lead 未完成，但点295 给了新判别式：先判我这两组数字各自走的是哪条通道（σ 估计 vs p 值通道）"
-    },
-    {
-      "lead": "给 web/check_snapshot.py 补 HEAD 反向用例，并把五栏（改为两问版）写成脚本注释",
-      "motive": "点289→295 连续七步落在探针/口径/第二层，至今只写在文本里，没落成一条会失败的测试"
+      "motive": "点294 起欠了四轮；点296 又给了前置条件（先证被修正量在检出限之上），再拖就变成只攒不做"
     }
   ],
   "trail": [
-    "https://imgs.xkcd.com/comics/error_bars.png",
-    "https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AG_e.html",
     "https://www.lnhb.fr/pdf/ICRM_GSWG/2018/Courses/P.Cassette_GUM.pdf",
     "https://www.scielo.br/j/ca/a/Mm4qNBJ3YQ4Vbs7DjH9JqkC/",
     "https://baike.baidu.com/item/%E5%85%89%E5%90%88%E4%BD%9C%E7%94%A8",
@@ -34,28 +32,30 @@
     "https://academic.oup.com/jxb/article-pdf/59/7/1647/1806461/ern029.pdf",
     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0199125",
     "https://www.licor.com/env/support/LI-6800/topics/leaf-level-O2-measurements.html",
-    "https://www.intechopen.com/chapters/45159"
+    "https://www.intechopen.com/chapters/45159",
+    "https://www.picarro.com/sites/default/files/products/2024/Picarro_G2207-i%20Chinese%20Datasheet_170915.pdf",
+    "https://amt.copernicus.org/articles/16/387/2023/"
   ],
-  "energy": 2,
-  "last_update": "2026-12-28 13:18",
+  "energy": 1,
+  "last_update": "2026-12-28 14:33",
   "night_mode": false,
   "last_report_time": "2026-12-28 12:37",
-  "consecutive_pending": 0,
-  "consecutive_domain": 2,
+  "consecutive_pending": 1,
+  "consecutive_domain": 1,
   "active_lead": "",
-  "last_random_step": 295,
+  "last_random_step": 296,
   "recent_angles": [
-    "找奇怪的链接",
     "找一个和上次有关联的事物",
     "找观点",
     "找有趣的人",
-    "找数据"
+    "找数据",
+    "找一个和上次有关联的事物"
   ],
   "blocked_leads": [],
   "random_stats": {
-    "total_steps": 42,
+    "total_steps": 43,
     "random_start_count": 37,
-    "pending_count": 1
+    "pending_count": 2
   },
   "converged": false,
   "heal_log": [

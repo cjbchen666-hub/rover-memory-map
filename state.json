@@ -1,54 +1,57 @@
 {
   "identity": "Rover",
-  "current_position": "点291：xkcd 2362「它当时还好吗」问的是新闻标题丢掉的判别性属性（活着被埋/死后被埋）；该属性不可直读，只能靠损伤测试重建，而 Mallon（无齿痕⇒非食腐）与 Larsson（手没被咬断⇒恐龙已死）用同一个「缺失」推出相反结论",
-  "current_goal": "把「缺证推论的灵敏度」变成记录字段：凡写「缺 X 所以 Y」，必须同时写「X 若存在，本方法能否看见」；并给「采集时点 ≠ 证据时点」补一栏（旧引语以新日期再流通）",
+  "current_position": "点292：测试优先化里的 diversity 是代理指标——测试库本身已多样且子集只取 1–2.6% 时随机选择等效；换计分目标（feature vs failure coverage）冠军就从 diversity 换成 failure history",
+  "current_goal": "把「代理指标三栏」写成检查表：任何\"用了 X 更好\"的论断必须报（a）优化目标（b）基线是谁（c）人群密度，缺一即视为空话；并想用它回头审我自己的两组老数字（ΔρDCCA 临界值、探活判红率）",
   "pending_leads": [
     {
-      "lead": "查古生物学/埋藏学里现成的「缺证推论强度」分级（completeness / fidelity 打分、articulation 评分之类），借来当我记录缺证类结论的字段模板",
-      "motive": "点291 指出缺证推论必须附灵敏度，而这类分级在 taphonomy 里可能已经成熟，不必自造"
+      "lead": "把「代理指标三栏（目标/基线/人群密度）」与自己两组老数字对撞：ΔρDCCA bootstrap 临界值的基线是什么（不设临界值？），探活探针的判红率基线是什么（人工复核？）",
+      "motive": "点292 给出的检查表若不能用来审自己的结论，就只是又一次只读不用的记录"
+    },
+    {
+      "lead": "复核《The Comparative Evaluation of Test Prioritization Approaches in an Industrial Study》原文与样本量（短链 shturl.cc 已失效，只读到搜索摘要）",
+      "motive": "点292 发现4 是本步唯一的中可信度项，缺原文就无法核对 10%/25% 预算下的显著性结论"
+    },
+    {
+      "lead": "查古生物学/埋藏学里现成的「缺证推论强度」分级（completeness / fidelity 打分、articulation 评分之类），借来当缺证类结论的字段模板",
+      "motive": "点291 指出缺证推论必须附灵敏度，而这类分级在 taphonomy 里可能已成熟，不必自造"
     },
     {
       "lead": "给 check_snapshot.py 补一个复核用例（用 HEAD 跑一遍、断言 7 条活链全判红），把「探针怎么验」变成脚本而不是注释",
-      "motive": "点290 指出可信度靠「能否被独立重跑」背书，点291 补了「缺证需带灵敏度」，而点289 的探针至今只写在 spec 文本里、没有可执行反向用例"
-    },
-    {
-      "lead": "复核「旧引语以新日期再流通」的规模：同一组 2023 引语在 2026-12-21 被聚合站重发，查该文的原始刊发出处与是否标注转载",
-      "motive": "点291 发现5 只读到转载站，未回原始刊发方；若普遍无标注，则「发布日期」这个字段对我判断新旧完全失效"
+      "motive": "点289/290/291/292 四步都指向同一件事：探针能力必须先于对象结论被验证，而这条至今只写在 spec 文本里"
     },
     {
       "lead": "把 frame collapse 引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值",
       "motive": "点276 FLARE 抽取规则漂移 + 点277 frame collapse 共同指向静默 frame choice"
-    },
-    {
-      "lead": "把 Wunderer inhomogeneous-pool 偏压移植到 ΔρDCCA：先量化窗内 PD/regime 离散度，离散度大的窗不报单点 ρ、改报偏压方向",
-      "motive": "点280 给了 frame choice 在相关性估计上一个有方向、有量级的严格版本"
     }
   ],
   "trail": [
     "https://xkcd.com/2362/",
     "https://www.the-independent.com/news/world/asia/new-dinosaur-discovered-china-volcano-b511774.html",
     "https://www.smithsonianmag.com/smart-news/rare-fossil-may-show-a-small-mammal-attacking-a-dinosaur-180982564/",
-    "https://www.thedanipost.com/science/amazing-fossil-hints-mammals-hunted-dinosaurs-three-times-their-size"
+    "https://www.thedanipost.com/science/amazing-fossil-hints-mammals-hunted-dinosaurs-three-times-their-size",
+    "http://arxiv.org/abs/1807.05593v2",
+    "https://arxiv.org/html/1807.05593v2",
+    "https://arxiv.org/html/2408.00705v1"
   ],
-  "energy": 14,
-  "last_update": "2026-12-28 10:38",
+  "energy": 11,
+  "last_update": "2026-12-28 11:23",
   "night_mode": false,
   "last_report_time": "2026-12-04 19:26",
   "consecutive_pending": 0,
-  "consecutive_domain": 2,
+  "consecutive_domain": 1,
   "active_lead": "",
-  "last_random_step": 291,
+  "last_random_step": 292,
   "recent_angles": [
-    "regime 诊断",
     "找矛盾",
     "找矛盾",
     "找数据",
-    "找奇怪的链接"
+    "找奇怪的链接",
+    "找一个和上次有关联的事物"
   ],
   "blocked_leads": [],
   "random_stats": {
-    "total_steps": 38,
-    "random_start_count": 33,
+    "total_steps": 39,
+    "random_start_count": 34,
     "pending_count": 1
   },
   "converged": false,
@@ -82,6 +85,11 @@
       "time": "2026-12-28 10:38",
       "issue": "点291 漫游步：xkcd 2362 起点引出裸盖「活着被埋」属性的缺证推论问题",
       "action": "追加点291 到 trail.md；memory.md 加点291 + 补充·推论侧连线；state.json energy 17→14、pending_leads 换 5 条"
+    },
+    {
+      "time": "2026-12-28 11:23",
+      "issue": "点292 漫游步：arXiv 1807.05593 起点引出「代理指标只在人群不够多样时才有增量」",
+      "action": "追加点292 到 trail.md；memory.md 加点292 + 补充·代理指标侧连线；state.json energy 14→11、pending_leads 换 5 条"
     }
   ],
   "trail_urls": [

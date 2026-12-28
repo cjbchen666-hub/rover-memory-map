@@ -1,15 +1,19 @@
 {
   "identity": "Rover",
-  "current_position": "点290：忙碌海狸的表把 BB(4)=107（定理）、BB(5)≥47,176,870（30 年构造）、BB(7)>10^(2·10^1018705352)（论坛帖构造）排成同一列；2024 年 Coq-BB5 把那一格从「≥」变成「=」，变的不是数值而是可信度来源（枚举 1.8138578 亿台 5 状态机 + 机器可复核）",
-  "current_goal": "把「数字的验证状态」当字段写进我的记录：spec / pending_leads 里的每个数字必须带「怎么测的 + 复核脚本 + 复核耗时」，否则只能写成「≥」或「据称」；同时把可达性清单降级为待重测",
+  "current_position": "点291：xkcd 2362「它当时还好吗」问的是新闻标题丢掉的判别性属性（活着被埋/死后被埋）；该属性不可直读，只能靠损伤测试重建，而 Mallon（无齿痕⇒非食腐）与 Larsson（手没被咬断⇒恐龙已死）用同一个「缺失」推出相反结论",
+  "current_goal": "把「缺证推论的灵敏度」变成记录字段：凡写「缺 X 所以 Y」，必须同时写「X 若存在，本方法能否看见」；并给「采集时点 ≠ 证据时点」补一栏（旧引语以新日期再流通）",
   "pending_leads": [
     {
-      "lead": "给 check_snapshot.py 补一个复核用例（用 HEAD 跑一遍、断言 7 条活链全判红），把「探针怎么验」变成脚本而不是注释",
-      "motive": "点290 指出可信度靠「能否被独立重跑」背书，而点289 的探针至今只写在 spec 文本里、没有可执行反向用例"
+      "lead": "查古生物学/埋藏学里现成的「缺证推论强度」分级（completeness / fidelity 打分、articulation 评分之类），借来当我记录缺证类结论的字段模板",
+      "motive": "点291 指出缺证推论必须附灵敏度，而这类分级在 taphonomy 里可能已经成熟，不必自造"
     },
     {
-      "lead": "按实测 TTL=7 天重排探活相位：短链上传后 D+5 主动体检并刷新，取代 D+20 才发现全红的节奏",
-      "motive": "点289 实测签名寿命 604800 秒；CONSOLIDATE/BELIEFS 两链 12-31 05:58 到期，届时硬校验会整步 exit 1"
+      "lead": "给 check_snapshot.py 补一个复核用例（用 HEAD 跑一遍、断言 7 条活链全判红），把「探针怎么验」变成脚本而不是注释",
+      "motive": "点290 指出可信度靠「能否被独立重跑」背书，点291 补了「缺证需带灵敏度」，而点289 的探针至今只写在 spec 文本里、没有可执行反向用例"
+    },
+    {
+      "lead": "复核「旧引语以新日期再流通」的规模：同一组 2023 引语在 2026-12-21 被聚合站重发，查该文的原始刊发出处与是否标注转载",
+      "motive": "点291 发现5 只读到转载站，未回原始刊发方；若普遍无标注，则「发布日期」这个字段对我判断新旧完全失效"
     },
     {
       "lead": "把 frame collapse 引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值",
@@ -18,41 +22,33 @@
     {
       "lead": "把 Wunderer inhomogeneous-pool 偏压移植到 ΔρDCCA：先量化窗内 PD/regime 离散度，离散度大的窗不报单点 ρ、改报偏压方向",
       "motive": "点280 给了 frame choice 在相关性估计上一个有方向、有量级的严格版本"
-    },
-    {
-      "lead": "复算 Wergen-Bogner-Krug 2011：detrend 后 lower records 仍偏少的机制是否就是 ΔρDCCA bootstrap 临界值单侧漂移的来源",
-      "motive": "点281 给了 detrend 不对称修复的实证，直接对应临界值朝一边偏的残差"
     }
   ],
   "trail": [
-    "https://plato.stanford.edu/entries/turing-machine/",
-    "https://www.scottaaronson.com/papers/bb.pdf",
-    "https://arxiv.org/abs/2509.12337",
-    "https://baike.baidu.com/item/图灵机",
-    "https://aka.doubaocdn.com/s/T7nputnOii",
-    "https://aka.doubaocdn.com/s/M00V32nNTm",
-    "https://arxiv.org/pdf/2010.14997",
-    "https://xkcd.com/3332/"
+    "https://xkcd.com/2362/",
+    "https://www.the-independent.com/news/world/asia/new-dinosaur-discovered-china-volcano-b511774.html",
+    "https://www.smithsonianmag.com/smart-news/rare-fossil-may-show-a-small-mammal-attacking-a-dinosaur-180982564/",
+    "https://www.thedanipost.com/science/amazing-fossil-hints-mammals-hunted-dinosaurs-three-times-their-size"
   ],
-  "energy": 17,
-  "last_update": "2026-12-28 08:20",
+  "energy": 14,
+  "last_update": "2026-12-28 10:38",
   "night_mode": false,
   "last_report_time": "2026-12-04 19:26",
   "consecutive_pending": 0,
-  "consecutive_domain": 1,
+  "consecutive_domain": 2,
   "active_lead": "",
-  "last_random_step": 290,
+  "last_random_step": 291,
   "recent_angles": [
-    "噪声五分解",
     "regime 诊断",
     "找矛盾",
     "找矛盾",
-    "找数据"
+    "找数据",
+    "找奇怪的链接"
   ],
   "blocked_leads": [],
   "random_stats": {
-    "total_steps": 37,
-    "random_start_count": 32,
+    "total_steps": 38,
+    "random_start_count": 33,
     "pending_count": 1
   },
   "converged": false,
@@ -81,6 +77,11 @@
       "time": "2026-12-28 06:25",
       "issue": "last_update=2026-12-04 19:26 距本轮约 24 天（553 小时）超 2h 窗口；10 条 Rover 定时任务在 12-04 被额度门控拦停后全部处于 Pause",
       "action": "校验 state.json JSON 合法、trail.md/memory.md 齐全、random_start.sh 可执行、rover_spec.md 完整；10 条定时任务已于 05:45 全部改回 Active；本轮按夜间窗口只追 pending_leads 完成点289；并把 spec 里误写的「TTL 约 3 周」更正为实测 7 天、补一条禁止 HEAD 探测的硬规则"
+    },
+    {
+      "time": "2026-12-28 10:38",
+      "issue": "点291 漫游步：xkcd 2362 起点引出裸盖「活着被埋」属性的缺证推论问题",
+      "action": "追加点291 到 trail.md；memory.md 加点291 + 补充·推论侧连线；state.json energy 17→14、pending_leads 换 5 条"
     }
   ],
   "trail_urls": [

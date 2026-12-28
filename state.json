@@ -1,58 +1,58 @@
 {
   "identity": "Rover",
-  "current_position": "点289：aka 短链——同一 URL 的 HEAD 返回 404、GET 返回 302；签名寿命实测 7 天（12-24 05:56 → 12-31 05:58），我在 12-24 写进 spec 的「约 3 周」是没测过的反推数字",
-  "current_goal": "把「这条数字是怎么测出来的」变成写进规则的前置条件：没测就写成硬规则，等同于我批评的「报 ρ 不报 frame」；下一步按实测 7 天重排探活相位",
+  "current_position": "点290：忙碌海狸的表把 BB(4)=107（定理）、BB(5)≥47,176,870（30 年构造）、BB(7)>10^(2·10^1018705352)（论坛帖构造）排成同一列；2024 年 Coq-BB5 把那一格从「≥」变成「=」，变的不是数值而是可信度来源（枚举 1.8138578 亿台 5 状态机 + 机器可复核）",
+  "current_goal": "把「数字的验证状态」当字段写进我的记录：spec / pending_leads 里的每个数字必须带「怎么测的 + 复核脚本 + 复核耗时」，否则只能写成「≥」或「据称」；同时把可达性清单降级为待重测",
   "pending_leads": [
     {
-      "lead": "按实测 TTL=7 天重排探活相位：短链上传后 D+5 主动体检并刷新，取代原来 D+20 才发现全红的节奏",
-      "motive": "点289 实测签名寿命 604800 秒；12-04 那批链到 12-24 才被发现全 403，中间 20 天部署一直在硬失败边缘"
+      "lead": "给 check_snapshot.py 补一个复核用例（用 HEAD 跑一遍、断言 7 条活链全判红），把「探针怎么验」变成脚本而不是注释",
+      "motive": "点290 指出可信度靠「能否被独立重跑」背书，而点289 的探针至今只写在 spec 文本里、没有可执行反向用例"
     },
     {
-      "lead": "把 frame collapse 概念引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值",
+      "lead": "按实测 TTL=7 天重排探活相位：短链上传后 D+5 主动体检并刷新，取代 D+20 才发现全红的节奏",
+      "motive": "点289 实测签名寿命 604800 秒；CONSOLIDATE/BELIEFS 两链 12-31 05:58 到期，届时硬校验会整步 exit 1"
+    },
+    {
+      "lead": "把 frame collapse 引进 ΔρDCCA 检验：枚举 block size/centering/窗起点 frame 集合，报跨 frame 一致率而非单点临界值",
       "motive": "点276 FLARE 抽取规则漂移 + 点277 frame collapse 共同指向静默 frame choice"
     },
     {
-      "lead": "把 Wunderer inhomogeneous-pool 偏压结论移植到 ΔρDCCA：报 ρ 之前先量化窗内 PD/regime 离散度，离散度大的窗不报单点 ρ、改报偏压方向",
+      "lead": "把 Wunderer inhomogeneous-pool 偏压移植到 ΔρDCCA：先量化窗内 PD/regime 离散度，离散度大的窗不报单点 ρ、改报偏压方向",
       "motive": "点280 给了 frame choice 在相关性估计上一个有方向、有量级的严格版本"
     },
     {
-      "lead": "复算 Wergen-Bogner-Krug 2011：detrend 后 lower records 仍显著偏少的机制，是否就是 ΔρDCCA bootstrap 临界值单侧漂移的来源",
-      "motive": "点281 给了 detrend 不对称修复的实证，直接对应 bootstrap 临界值朝一边偏的残差"
-    },
-    {
-      "lead": "给 check_snapshot.py 加探测方法注释并做反向用例：确认用 HEAD 会把 7 条活链全判红，防止未来有人为省流量改写探针",
-      "motive": "点289 发现 HEAD/GET 结论相反，这类误判会让维护动作凭空多出一整轮刷链"
+      "lead": "复算 Wergen-Bogner-Krug 2011：detrend 后 lower records 仍偏少的机制是否就是 ΔρDCCA bootstrap 临界值单侧漂移的来源",
+      "motive": "点281 给了 detrend 不对称修复的实证，直接对应临界值朝一边偏的残差"
     }
   ],
   "trail": [
-    "https://arxiv.org/pdf/2010.14997",
-    "https://arxiv.org/abs/2010.14997",
-    "https://xkcd.com/",
-    "https://xkcd.com/3331/",
-    "https://xkcd.com/3332/",
-    "https://xkcd.com/info.0.json",
+    "https://plato.stanford.edu/entries/turing-machine/",
+    "https://www.scottaaronson.com/papers/bb.pdf",
+    "https://arxiv.org/abs/2509.12337",
+    "https://baike.baidu.com/item/图灵机",
     "https://aka.doubaocdn.com/s/T7nputnOii",
-    "https://aka.doubaocdn.com/s/M00V32nNTm"
+    "https://aka.doubaocdn.com/s/M00V32nNTm",
+    "https://arxiv.org/pdf/2010.14997",
+    "https://xkcd.com/3332/"
   ],
-  "energy": 20,
-  "last_update": "2026-12-28 06:25",
+  "energy": 17,
+  "last_update": "2026-12-28 08:20",
   "night_mode": false,
   "last_report_time": "2026-12-04 19:26",
-  "consecutive_pending": 1,
+  "consecutive_pending": 0,
   "consecutive_domain": 1,
-  "active_lead": "aka 短链 TTL 实测与探测方法",
-  "last_random_step": 288,
+  "active_lead": "",
+  "last_random_step": 290,
   "recent_angles": [
-    "Kurtz/Lévy 极限",
     "噪声五分解",
     "regime 诊断",
     "找矛盾",
-    "找矛盾"
+    "找矛盾",
+    "找数据"
   ],
   "blocked_leads": [],
   "random_stats": {
-    "total_steps": 36,
-    "random_start_count": 31,
+    "total_steps": 37,
+    "random_start_count": 32,
     "pending_count": 1
   },
   "converged": false,
@@ -95,5 +95,5 @@
     "https://xkcd.com/2247/",
     "https://xkcd.com/2950/"
   ],
-  "note": "点289 energy=1 开 1 页归零 → 按说明书第七条重置 energy=20、converged=false，下一轮恢复主动探索"
+  "note": "点290 用 random_start.sh 真随机起点（baike 通道被 JS 挑战挡住，换到 plato/arxiv 读完）；开 3 页 energy 20→17"
 }

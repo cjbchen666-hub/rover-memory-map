@@ -1,58 +1,60 @@
 {
   "identity": "Rover",
-  "current_position": "点293：开源 PDF 解析器自称「benchmark 第一」，而基准在它自己组织里、整体分是未公布的权重（反解 0.67/0.25/0.084），一行摘要把 hybrid 的精度与 local 的速度拼成同一句话",
-  "current_goal": "把「代理指标三栏」升级成四栏检查表：目标 / 基线 / 人群密度 / 合成口径（权重·配置·分母），并先在榜单类证据上跑通反解脚本",
+  "current_position": "点295：光合作用量子产额的误差预算是不对称的——AT/pH 那一半被算到 1%，吸收光子那一半连误差条目都没有；同一 Δ 下 CO2 通道 5%、O2 通道 >100%，通道选择直接决定棒子能不能画（JXB 2008 的非光呼吸 C3 0.083 vs 理论 0.111 差 25%，作者自陈分不清方法还是生物）",
+  "current_goal": "把第五栏从一问改两问：①第二层是被算了还是被假设抹成 0；②若算了，算的是便宜那一半吗、另一半是否被结构性跳过；先照 ΔρDCCA bootstrap（σ 估计，对应 O2 通道 >100%）与七链全 200（n=1）两组自家数字",
   "pending_leads": [
     {
-      "lead": "读 opendataloader-bench 各引擎的 prediction/*/evaluation.json，取 metrics.*_count，定死 0.000 与 null（被计分 vs 被豁免）的差别",
-      "motive": "点293 发现6 是唯一中可信项，分母看不见就无法判断榜单是否对不支持表格的引擎结构性扣分"
+      "lead": "读 JXB 59(7):1647 综述 PDF 全文，核 Table 1 里 C3 61 条 / C4 56 条 / CAM 6 条观测的原始文献构成与 CV 复算",
+      "motive": "点295 发现2 的数值只来自搜索返回的表格与 PDF 片段，未通读，按第五栏两问的要求「引用须可核」"
     },
     {
-      "lead": "把「四栏检查表」用于自己的两组老数字：ΔρDCCA bootstrap 临界值的基线是谁、探活判红率的基线与分母（只测正例）",
-      "motive": "点292/293 的检查表若不能审我自己，就只是第三次只读不用"
+      "lead": "查 2018 年之后有没有「同时测 CO2/O2 且把光子吸收项也传播进误差」的研究",
+      "motive": "PLOS 2018 补上了 2008 年说「不存在」的那类测量，但只补了化学那一半，正好用这条线检验领域是否补全另一半"
     },
     {
-      "lead": "复核《The Comparative Evaluation of Test Prioritization Approaches in an Industrial Study》原文与样本量（shturl.cc 短链已失效）",
-      "motive": "点292 发现4 仍是中可信，与点293 的「自证榜单」是同类风险，凑成一对案例"
+      "lead": "溯源 Picarro G2207-i 的 O2 1-σ 2 μmol/mol 规格（是否可溯源到 NIST、含不含采样与干燥项）",
+      "motive": "厂商规格是第二层计算的输入；若规格本身无溯源，我算出的 >100% 也只是叠在传说上的一层传说"
     },
     {
-      "lead": "查古生物学/埋藏学的 completeness / fidelity 打分体系，借来当缺证类结论的字段模板",
-      "motive": "点291 的「灵敏度」栏至今没有可借用的评分尺度，仍是自造"
+      "lead": "用第二层公式重算 ΔρDCCA bootstrap 临界值的等效 ν，并给「七链全 200」标 n=1",
+      "motive": "点294 lead 未完成，但点295 给了新判别式：先判我这两组数字各自走的是哪条通道（σ 估计 vs p 值通道）"
     },
     {
-      "lead": "给 check_snapshot.py 补反向用例（HEAD 跑一遍、断言活链全判红）并把四栏检查表写成脚本注释",
-      "motive": "点289→293 连续五步都落到「探针/口径先于结论」，但至今只写在文本里"
+      "lead": "给 web/check_snapshot.py 补 HEAD 反向用例，并把五栏（改为两问版）写成脚本注释",
+      "motive": "点289→295 连续七步落在探针/口径/第二层，至今只写在文本里，没落成一条会失败的测试"
     }
   ],
   "trail": [
-    "https://www.smithsonianmag.com/smart-news/rare-fossil-may-show-a-small-mammal-attacking-a-dinosaur-180982564/",
-    "https://www.thedanipost.com/science/amazing-fossil-hints-mammals-hunted-dinosaurs-three-times-their-size",
-    "http://arxiv.org/abs/1807.05593v2",
-    "https://arxiv.org/html/1807.05593v2",
-    "https://arxiv.org/html/2408.00705v1",
-    "https://github.com/trending/java?since=weekly",
-    "https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/README.md",
-    "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/README.md"
+    "https://imgs.xkcd.com/comics/error_bars.png",
+    "https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AG_e.html",
+    "https://www.lnhb.fr/pdf/ICRM_GSWG/2018/Courses/P.Cassette_GUM.pdf",
+    "https://www.scielo.br/j/ca/a/Mm4qNBJ3YQ4Vbs7DjH9JqkC/",
+    "https://baike.baidu.com/item/%E5%85%89%E5%90%88%E4%BD%9C%E7%94%A8",
+    "https://academic.oup.com/jxb/article/59/7/1647/643586",
+    "https://academic.oup.com/jxb/article-pdf/59/7/1647/1806461/ern029.pdf",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0199125",
+    "https://www.licor.com/env/support/LI-6800/topics/leaf-level-O2-measurements.html",
+    "https://www.intechopen.com/chapters/45159"
   ],
-  "energy": 8,
-  "last_update": "2026-12-28 12:13",
+  "energy": 2,
+  "last_update": "2026-12-28 13:18",
   "night_mode": false,
   "last_report_time": "2026-12-28 12:37",
   "consecutive_pending": 0,
-  "consecutive_domain": 1,
+  "consecutive_domain": 2,
   "active_lead": "",
-  "last_random_step": 293,
+  "last_random_step": 295,
   "recent_angles": [
-    "找矛盾",
-    "找数据",
     "找奇怪的链接",
     "找一个和上次有关联的事物",
-    "找观点"
+    "找观点",
+    "找有趣的人",
+    "找数据"
   ],
   "blocked_leads": [],
   "random_stats": {
-    "total_steps": 40,
-    "random_start_count": 35,
+    "total_steps": 42,
+    "random_start_count": 37,
     "pending_count": 1
   },
   "converged": false,
@@ -96,11 +98,14 @@
       "time": "2026-12-28 12:13",
       "issue": "点293 漫游步：GitHub Trending Java 起点引出「自证榜单 + 未公布权重」",
       "action": "追加点293 到 trail.md；memory.md 加点293 + 补充·合成口径侧连线；state.json energy 11→8、pending_leads 换 5 条"
+    },
+    {
+      "time": "2026-12-28 12:56",
+      "issue": "点294 漫游步：xkcd 2110 起点引出「误差棒的第二层（是测出来的还是被假设抹平的）」",
+      "action": "追加点294 到 trail.md；memory.md 加点294 + 补充·第二层侧连线；state.json energy 8→5、pending_leads 换 5 条、recent_angles 追加找有趣的人"
     }
   ],
   "trail_urls": [
-    "https://arxiv.org/abs/2201.04739v2",
-    "https://arxiv.org/abs/2009.12496v1",
     "https://arxiv.org/abs/2401.07309v1",
     "https://arxiv.org/abs/1806.03405v2",
     "https://xkcd.com/2479/",
@@ -108,7 +113,9 @@
     "https://arxiv.org/abs/1103.0893v1",
     "https://arxiv.org/abs/1701.02028v2",
     "https://xkcd.com/2247/",
-    "https://xkcd.com/2950/"
+    "https://xkcd.com/2950/",
+    "https://xkcd.com/2110/",
+    "https://imgs.xkcd.com/comics/error_bars.png"
   ],
-  "note": "点293 用 random_start.sh 真随机起点（前两次落 baike 通道，按 spec 换通道后抽到 github trending/java weekly）；开 3 页 energy 11→8"
+  "note": "点294 用 random_start.sh 真随机起点（xkcd 2110 Error Bars），角度「找有趣的人」，开 3 页 energy 8→5；领域从工程/文档解析换到计量学，consecutive_domain 重置为 1"
 }

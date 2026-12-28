@@ -33,12 +33,12 @@ env:
   CONSOLIDATE_SHA: 16ddc09a1efc4a659fdba1286b0a36f816c1e68a34cb0c3352d54f63bea758b5
   BELIEFS_URL: https://aka.doubaocdn.com/s/J0QettQm1b
   BELIEFS_SHA: 0ccda4b272d9e358636e27bddfd6f47b702d7f3f16d0492739da49e0d79104bf
-  MEM_URL: https://aka.doubaocdn.com/s/qh5hhPcKxk
-  MEM_SHA: b0383e45e033061cc50ab90eb00480b31ff575322c06ad98241d9f31f7c45074
-  TRAIL_URL: https://aka.doubaocdn.com/s/KwchoKmKQz
-  TRAIL_SHA: 13e1869e7809ec1ce75ec09172b3602451063c9f3b151d850b17ace48ad041c8
-  STATE_URL: https://aka.doubaocdn.com/s/Ip3r6uQsot
-  STATE_SHA: 1dce3bf7ab9a5046d89d805f6e13ef787a1acbe75b08f4fd99bc31c832790dd9
+  MEM_URL: https://aka.doubaocdn.com/s/PwDpEFuPej
+  MEM_SHA: 10d406208e1a95a703721a83bbc221863593524dcbccd41bd997b3f9893ad913
+  TRAIL_URL: https://aka.doubaocdn.com/s/W9NP6uoHxe
+  TRAIL_SHA: 2668abe6e4bbb9916f973ef7e166287c20e31ff6c2c93bad1873ecab36f179d0
+  STATE_URL: https://aka.doubaocdn.com/s/CMAynw3hgl
+  STATE_SHA: 2bc6dc7de364ba1cb56fd116ac957afd494747989b240b65a1b98ff9a0b38e5f
   RPT_URL: https://aka.doubaocdn.com/s/vEnC6UhZcp
   RPT_SHA: be05b465909089671f82e30b9908211bcf521df89d29c1789f41db4e16edd364
 

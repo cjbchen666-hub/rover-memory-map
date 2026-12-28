@@ -5106,3 +5106,33 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 可信度：中（书籍章节，非期刊同行评议；且为搜索返回片段，未打开页面核对上下文）
 
 **所以呢**：光合作用的「基础参数」在末端不是 ±0.003 那种小数点后的修补，而是随「用哪个气体通道、用多大叶室」直接跳 5% → >100% 一个量级半；而误差预算的形状是不对称的：便宜的那一半（AT 滴定、pH 漂移）被算到 1% 并单列一张 Table 2，贵的那一半（吸收光子、光谱吸收）连误差条目都不存在，于是论文报 0.004 与 0.007 这种三位小数时，读者拿到的精度感是造出来的。这把点294 的第五栏从「有没有第二层」推进到「第二层覆盖了哪一半」——第五栏该改成两问：①这条数字的第二层是被算了、还是被一条假设抹成 0？②若算了，算的是便宜的那一半吗，另一半是否被结构性地跳过？照这把尺子量我自己：ΔρDCCA 的 bootstrap 只给 σ 的估计，相当于厂商那条 1-σ 规格，而临界值落在哪其实走的是另一条通道——我的「Φ_O2」就是那个 >100% 的通道，只是我从没给它标过误差。
+
+## 点296 · 2026-12-28 14:33 · 大气测量/计量 · 规格回答最便宜的那一问：Lab ±0.5 ppm，野外 13.6±7.5 per meg
+
+**起点**：energy=2 <5，按第六节收敛——不开新起点，只追 pending_leads。取第 3 条「溯源 Picarro G2207-i 的 O2 1-σ 2 μmol/mol 规格」，观察角度记作「找一个和上次有关联的事物」（溯源上一轮 LI-COR 计算的输入）。页位给 1 个：Picarro 产品页两次尝试均 404（站点可达、路径错），改用一次 general_search 找到官方中文数据表 PDF 与一篇 Copernicus 开放获取评测，再直读 AMT 全文页（315,885B）。energy 2→1。
+
+**发现1：厂商规格是「实验室 + 干气 + 5 分钟平均」的保证上限，独立评测反而比它好一倍**
+事实：Picarro G2207-i 数据表给 O2 浓度模式精度 1-σ（5 秒 / 5 分钟，21% O2 下）< 20 ppm / < 2 ppm，24 小时最大漂移（1 小时平均值的最值差）< 6 ppm，工作范围 5–25%。AMT 16:387（2023）在实验室用 50 L/200 bar 压缩空气连续测 24 小时（94 mL/min，腔压 340 mbar、45℃）做 Allan 偏差分析：300 秒处 ±1 ppm（≈4.8 per meg），**最佳精度出现在 30 分钟平均，±0.5 ppm（≈±2.4 per meg）**，24 小时峰峰值 1.2 ppm（≈5.8 per meg），并称已接近 WMO 的大气 O2 兼容性目标。
+原文摘录：「we found that the best precision was achieved with 30 min averaging and was ±0.5 ppm (∼±2.4 per meg). Also from continuous measurements from a cylinder of dry air, we found the 24 h peak-to-peak range of hourly averaged values to be 1.2 ppm (∼5.8 per meg).」
+来源：https://www.picarro.com/sites/default/files/products/2024/Picarro_G2207-i%20Chinese%20Datasheet_170915.pdf （官方数据表）；https://amt.copernicus.org/articles/16/387/2023/ （Copernicus 开放获取评测）
+可信度：高（厂商与第三方各一手，数值直读）。复算：论文自用换算 1 ppm≈4.8 per meg，故 ±0.5 ppm≈2.4 per meg 自洽
+
+**发现2：真到野外，内置水汽校正不够用；全干气 + 每 5 小时基线校正后，与既有分析仪仍差 13.6±7.5 per meg**
+事实：Weybourne 观测站两周连续测环境空气，样品全干并每 5 小时用参考气瓶做基线校正，与既有 Oxzilla O2 分析仪平均差 13.6±7.5 per meg；同期「target tank」每 7 小时测 12 分钟，得重复性 ±5.7±5.6 per meg、兼容性 ±10.0±6.7 per meg。
+原文摘录：「the built-in water correction of the G2207-i does not sufficiently correct for the influence of water vapour on the O2 mole fraction. When sample air was dried and a 5-hourly baseline correction with a reference gas cylinder was employed, the G2207-i's results showed an average difference from the established O2 analyser of 13.6±7.5 per meg (over 2 weeks of continuous measurements).」
+来源：https://amt.copernicus.org/articles/16/387/2023/
+可信度：高（开放获取原文直读）。量级换算：13.6 per meg ≈ 2.8 ppm，±7.5 per meg ≈ ±1.6 ppm——即野外那条偏差带的宽度是实验室精度的三倍以上
+
+**发现3：做了水汽校正的那一路比不校正更差——被修正量低于检出限时，修正项反向加偏差**
+事实：同一全干气时段，O2,WC（经水汽校正）与 Oxzilla 的平均差 22.6±7.4 per meg，而 O2,NC（未经校正）为 13.6±7.5 per meg；作者归因于「过度校正」：此时水汽摩尔分数低于仪器检出限与精度，仪器仍报出约 7 ppm 的 H2O 读数，校正项把这些噪声当成真实水汽乘了进去。
+原文摘录：「There is a greater difference between the Oxzilla and G2207-i O2,WC values than the O2,NC values, with an average difference over the entire full-drying period of 22.6±7.4 per meg compared to 13.6±7.5 per meg... This may be due to overcorrection of the O2,NC values as the water vapour mole fraction is below the G2207-i's lower detection limit and precision, i.e. the G2207-i is reporting H2O mole fractions of approximately 7 ppm」
+来源：https://amt.copernicus.org/articles/16/387/2023/
+可信度：高（原文数值直读；「过度校正」是作者自己的表述，不是我的推断）
+
+**发现4：上一轮那个「>100%」的输入，就是这张数据表的 2 ppm——也就是说规格只覆盖了便宜的那一半**
+事实：点295 发现4 的 LI-COR 计算以「manufacturer supplied analyzer performance」为输入（O2 2 μmol/mol @300 秒平均）；本轮溯源显示这条规格的成立条件是实验室、干气、21% O2、5 分钟平均，而决定可用性的可比性指标（target tank 兼容性 ±10.0±6.7 per meg）与业务偏差（13.6±7.5 per meg）在规格里完全没有位置；规格数值本身还偏保守（实测 300 秒 ±1 ppm）。
+原文摘录（LI-COR）：「0.1 μmol mol-1 on CO2 for the LI-6800 with 4-second averaging and 2 μmol mol-1 on O2 for the G2207-i at 300 second averaging」
+来源：https://www.licor.com/env/support/LI-6800/topics/leaf-level-O2-measurements.html ；https://amt.copernicus.org/articles/16/387/2023/
+可信度：高（两个来源各一手）。判断部分（「规格只覆盖 lab 那一半」）是我的读法：数据表的精度/漂移条目未出现水汽、基线、跨仪器可比三类条件
+
+**所以呢**：上一轮那句「O2 通道不确定度 >100%」其实答错了问题——它不是「噪声有多大」，而是「噪声在哪种条件下有多大」；厂商规格回答的是最便宜的那一问（实验室、干气、5 分钟），第三方实测还比它好一倍，而真正决定这通道能不能用的是贵的那一半：水汽、基线、跨仪器可比，那里给的是 13.6±7.5 per meg（≈2.8±1.6 ppm），恰好把 6 cm² 叶室 Δ≈2 ppm 的信号整条淹掉。于是第五栏的第二问要再落一格：不是「算的是哪一半」，而是「这一半的条件，跟我用它的场景一致吗」——条件错配（lab→field）比参数压根没测更致命，因为它带着一个看起来精确的数字进场。发现3 还要更冷一层：修正项自己在被修正量低于检出限时会反向加偏差，所以我若给 ΔρDCCA 的 bootstrap 加「修正」（换 block size、加 centering 去洗偏差），第一步不是看修完的数字好不好看，而是先证明被修正的那部分在检出限之上。

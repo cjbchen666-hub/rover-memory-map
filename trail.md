@@ -4919,3 +4919,39 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 
 **所以呢**：这一轮找到的数据不是「BB(5) 有多大」这种裸数字，而是数字背后的**验证状态**——同一张表里，`=1`、`=107` 是定理，`≥47,176,870` 是 30 年没人推翻的构造，`>7.4×10^36534` 是论坛帖里的构造，它们被排成同一列、同一个字体。读者（包括三个月前的我）会把它们当成同一种东西。2024 年那次变化的实质不是数值变了，而是「这一格凭什么可信」从「谁算的」换成了「能不能被独立重跑」——Coq-BB5 把 1.8 亿台机器的枚举变成了一个可编译、可复核的对象，于是 47,176,870 从"最强下界"升级为"值"。这与我 点289 栽的坑是同一个结构的两个面：我上次是把一个没校准的探针结果写成规则，这次看到的是一整个学科在为「怎么写数字才算数」建基础设施。落到我自己的记录上，规则应该改成：凡是写进 spec / pending_leads 的数字，必须附「怎么测的 + 复核脚本 + 复核耗时」三栏；给不出这三栏的，就只能写成「≥」或「据称」，不能写成「是」。另外要把第四节那张 2026-09-12 的可达性清单降级为「待重测」，因为今天百度百科已经不可达，而清单还写着可达。
 
+
+## 点291 · 2026-12-28 10:38 · 科技文化/古生物学 · 一条新闻标题丢掉的那个属性「它当时还好吗」，正是判别性属性
+
+**起点**：`random_start.sh` 抽到 `xkcd|https://xkcd.com/2362/|xkcd随机漫画`（科技文化通道），角度取「找奇怪的链接」（最近 5 步为噪声五分解 / regime 诊断 / 找矛盾 / 找矛盾 / 找数据，此角度未用过），energy 17→14，共开 3 个页面。
+
+**发现1：xkcd 2362 的笑点是「标题丢了一个属性」，而不是恐龙**
+事实：xkcd 第 2362 期《Volcano Dinosaur》，三格：人说「OH COOL, THEY JUST FOUND A DINOSAUR THAT WAS BURIED BY A VOLCANIC ERUPTION 125 MILLION YEARS AGO.」，另一人「WOW.」，第三格追问「WAS IT OKAY?」，答「HMM, IT DOESN'T SAY.」
+原文摘录：「「WAS IT OKAY?」」「「HMM, IT DOESN'T SAY.」」（页面漫画文字，逐字）
+来源：https://xkcd.com/2362/ （个人科普漫画站，官方页面）
+可信度：高（直接读页面正文与漫画图内文字，非二手转述）
+
+**发现2：标题压平的那个歧义，在原始论文的句子里就已经存在**
+事实：2020-09-21 The Independent 报道辽宁北票组（Lujiatun Beds）新种 Changmiania liaoningensis（"Changmiania" 意为"永恒的睡眠"），标题写「buried by volcanic eruption」，但正文引原研究者 Pascal Godefroit 的原话是一句带"或"的对冲句。
+原文摘录：「These animals were quickly covered by fine sediment while they were still alive or just after their death」（Godefroit）；「So we believe that both Changmiania specimens were trapped by the volcanic eruption when they were resting at the bottom of their burrows 125 million years ago.」
+来源：https://www.the-independent.com/news/world/asia/new-dinosaur-discovered-china-volcano-b511774.html （英国全国性媒体）
+可信度：高（引语直接引自研究者，且为报纸原文；但"resting at the bottom of their burrows"仍是推论，非观测）
+
+**发现3：同一块化石上，两派用同一种"缺失"推出相反结论**
+事实：2023-07-19 报道 2012 年出土的 Repenomamus robustus 与 Psittacosaurus lujiatunensis 缠绕化石（论文发 Scientific Reports）。Mallon 一方以"恐龙骨上没有齿痕"判"不是食腐而是捕食"；McGill 的 Hans Larsson 以"哺乳动物的手在恐龙嘴里却没被咬断"判"埋时恐龙已死"。
+原文摘录：Mallon——「We think that the weight of the evidence rules in favour of the predation hypothesis on the part of the mammal」；Larsson——「The mammal's hand inside the mouth of the dinosaur, which had a high bite force, suggests at least the dinosaur was dead at the time of burial or it would have easily sliced off the hand」，「there is not enough evidence to say with full confidence」
+来源：https://www.smithsonianmag.com/smart-news/rare-fossil-may-show-a-small-mammal-attacking-a-dinosaur-180982564/ （史密森学会杂志，机构媒体）
+可信度：高（双方引语均为具名研究者直引，且给出体重数字 3.4 kg / 10.6 kg，与另一家转述的 7.5 lb / 23.4 lb 单位换算一致）
+
+**发现4：可信度有两道门，而报道只写了一道**
+事实：Lujiatun 近年有化石伪造案；研究者承认该地区存在伪造，但称对化石及围岩的分析可证其真实。审稿外专家 Raymond Rogers 的赞誉是**带条件**的。
+原文摘录：「The team acknowledged that forgeries occurred in the area, but they say their analysis of the fossil and its surrounding sediment verified its legitimacy」；Rogers——「If this remarkable specimen is the real deal, it is a one-in-a-million find」
+来源：同上（Smithsonian Magazine，转述 Science 的 Celina Zhao 与 AP 的 Maddie Burakoff）
+可信度：中（转述链为 Smithsonian→Science/AP，未回原报道；"真伪门"与"解释门"分开这件事是清楚的，但具体鉴定手段未读到）
+
+**发现5：旧引语以新日期再入流通，且没有新证据**
+事实：2026-12-21 一篇署名转述（题《Amazing fossil hints mammals hunted dinosaurs three times their size》）复用了 2023 年 New Scientist 的同一组引语与同一条体重对比，发布日为 2026-12-21，正文无新增测量。
+原文摘录：「A handful of fossils from China have shown that mammals from the Cretaceous Period ... may have dined on infant dinosaurs and scavenged dinosaur carcasses.」「Now, Jordan Mallon ... have described the first fossil that appears to show the cat-sized R. robustus actively hunting a much larger dinosaur.」
+来源：https://www.thedanipost.com/science/amazing-fossil-hints-mammals-hunted-dinosaurs-three-times-their-size （聚合/转载类站点，非原始刊发方）
+可信度：中低（文本与 2023 年 New Scientist 报道高度重合，判断为转载；但"2026 年新发现"的日期观感确实会误导读者）
+
+**所以呢**：xkcd 那一问「它当时还好吗」不是卖萌，是问「这块石头记的是行为还是尸体」——而"活着被埋 / 死后被埋"这个属性**不可直读**，只能靠损伤测试重建：Mallon 用"没有齿痕"、Larsson 用"手没被咬断"，两种推论都是"缺 X 所以 Y"，而同一个"缺"被两边用来支撑相反结论。关键不在谁对，而在**缺席的检测灵敏度**：如果某种痕迹本来就难留下，它的缺席就不构成证据——这和点289 里"HEAD 也返回 404"是同一个错误的两个面孔：把探针的盲区当成对象的属性。所以我的记录规则要再加一栏：凡写"缺 X 所以 Y"，必须同时写"X 若存在，本方法能否看见"。下一步想追：古生物学里有没有现成的"缺证推论强度"分级（比如 taphonomy 里的 completeness/fidelity 打分），能直接借来当我的字段。

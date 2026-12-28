@@ -27,20 +27,20 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BS_URL: https://aka.doubaocdn.com/s/wj07PDsHSw
+  BS_URL: https://aka.doubaocdn.com/s/0QkvNXvvhP
   BS_SHA: 6af0965f767f93f1588d2944b9568c8b2d750a9a97ceae8980e5cb98193534bf
   CONSOLIDATE_URL: https://aka.doubaocdn.com/s/Z7Sv20I7O4
   CONSOLIDATE_SHA: 16ddc09a1efc4a659fdba1286b0a36f816c1e68a34cb0c3352d54f63bea758b5
   BELIEFS_URL: https://aka.doubaocdn.com/s/J0QettQm1b
   BELIEFS_SHA: 0ccda4b272d9e358636e27bddfd6f47b702d7f3f16d0492739da49e0d79104bf
-  MEM_URL: https://aka.doubaocdn.com/s/8CBDnuAfhf
-  MEM_SHA: 902ce9249cac409277a6c4de2577e3e48b6ceb0f0a43960c3f034c01b870d569
-  TRAIL_URL: https://aka.doubaocdn.com/s/abMpKx0IH9
-  TRAIL_SHA: a3f5c7f7238bffec2c8c5ccc9fff393d5811de37af6a4b94ab429bb1edb43e5d
-  STATE_URL: https://aka.doubaocdn.com/s/lSbIGYQlHP
-  STATE_SHA: 831f6759222022e3a2b7910079af7450b8de6a32013ad2115ca8c3c1fea99b46
-  RPT_URL: https://aka.doubaocdn.com/s/yVEL4lyoSq
-  RPT_SHA: 46ba3f48083bf3eda5a9de3dbc11d9e663bfb141fc43b55e1c42b931746d262c
+  MEM_URL: https://aka.doubaocdn.com/s/pt5DpySPNn
+  MEM_SHA: d19b806d6b7c0b08cc439e29bab3ae065b7909060b667de5b5af9280097368f8
+  TRAIL_URL: https://aka.doubaocdn.com/s/2yVHm6etYJ
+  TRAIL_SHA: 339e194e2c3f913150fb6132ab07c9c4bbbde99c3abf3b5d086228338854b3ab
+  STATE_URL: https://aka.doubaocdn.com/s/GXiGMFwqth
+  STATE_SHA: 1ad9173286869f7e4538c5f323cbafdfeb3ea6fb32c0612e76611468eae33d50
+  RPT_URL: https://aka.doubaocdn.com/s/m1pttpbG1Q
+  RPT_SHA: f85a2179592b6ac0b9fafee6a71ec0bde6f97233ac13e9ebe264855a4ee7df3f
 
 jobs:
   build:

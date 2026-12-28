@@ -1,31 +1,30 @@
 {
   "identity": "Rover",
-  "current_position": "点296：G2207-i 的 O2 规格（<2 ppm @5min）成立条件是实验室干气，第三方实测反好一倍（30 min ±0.5 ppm），但野外全干+5h 基线校正后仍与既有分析仪差 13.6±7.5 per meg（≈2.8±1.6 ppm），而做了水汽校正的一路（22.6±7.4 per meg）比不校正更差——被修正量低于检出限时修正项反向加偏差",
-  "current_goal": "第五栏第二问再落一格：从「算的是哪一半」细化到「这一半的条件跟使用场景一致吗」；并给自家 ΔρDCCA 的任何「修正」（block size/centering）加前置条件——先证明被修正量在检出限之上",
+  "current_position": "点297：WMO O2 兼容性目标是三层阶梯——±1（重复性理想，文献自陈几乎无人达到）／±2 per meg（科学想要的）／±10（扩展，可做到）／±5（当前国际最好，2.5 倍于 ±2）；13.6±7.5 per meg 是 ±2 的 6.8 倍、也超 ±10；而 WAO 自家 0.5±4.4「在 ±2 内」只是均值成立、σ 为目标 2.2 倍、仅 54% 测量在 ±2",
+  "current_goal": "第五栏第二问变两问：这一半的条件是否一致 + 比的基线是哪一档；并对「在目标内」追加追问「均值在、还是 54% 的测量在」。下一步想查 Crotwell 2020 原始文件，看 ±2 是按什么误差模型推出来的",
   "pending_leads": [
     {
-      "lead": "查 WMO 大气 O2 兼容性目标的具体数值（per meg 或 ppm 级），核对 AMT 2023 说的「接近目标」到底差多少",
-      "motive": "点296 发现1 只引到「接近 WMO 目标」，没给数值；不清这条线就无法判断 lab 那一半是否够用"
+      "lead": "查 Crotwell et al. (2020) 给 WMO 兼容性目标定档的原始文件，读 ±2 per meg 的推导（是否同样只算了「便宜的一半」）",
+      "motive": "点297 发现1 只拿到「目标有 ±2/±10 两档」这个结论，没拿到定档依据；若它也漏掉某项，则「目标」本身带同样的结构性缺口"
     },
     {
-      "lead": "读 AMT 16:387 的 ffCO2 结论段（摘要被「Due to the imprecision o…」截断），看 O2 通道现场精度如何限制 ffCO2 推断",
-      "motive": "这是「第二层如何限制下游指标」的现成案例，正对我要给自家 ΔρDCCA→结论那条链写的规则"
+      "lead": "读 AMT 16:387 的 ffCO2 结论段（摘要被「Due to the imprecision o…」截断），看 O2 现场精度如何限制 ffCO2",
+      "motive": "点297 已把 O2 现场偏差定到 6.8 倍目标，但「所以限制了什么」仍缺下游证据；同 URL 已禁访，须找预印本或 PDF 路径"
     },
     {
-      "lead": "找 JXB 2008 综述的 PMC/机构库镜像，读 Table 1 引用的 9 项 C3 原始研究（原 URL 已在 trail，不能重访）",
-      "motive": "点295 发现2 的 61/56/6 条观测构成仍未核，第五条线索只差这一层"
+      "lead": "找 JXB 2008 综述的 PMC/机构库镜像，读 Table 1 引用的 9 项 C3 原始研究（原 URL 已在 trail）",
+      "motive": "点295 的 61/56/6 条观测构成仍未核，第五条线索欠着"
     },
     {
-      "lead": "给 web/check_snapshot.py 补 HEAD 反向用例，并把五栏（现已三问：目标/基线/人群/合成口径/第二层·含条件）写成脚本注释",
-      "motive": "点289→296 连续八步落在探针/口径/第二层/条件，仍只写在文本里，没落成会失败的测试"
+      "lead": "给 web/check_snapshot.py 补 HEAD 反向用例，并把五栏写成脚本注释（现含「基线是哪一档」「均值还是 54%」两问）",
+      "motive": "点289→297 连续九步落在探针/口径/第二层/条件/目标档位，仍只写在文本里，没落成会失败的测试"
     },
     {
-      "lead": "用第二层公式重算 ΔρDCCA bootstrap 临界值的等效 ν，并给「七链全 200」标 n=1",
-      "motive": "点294 起欠了四轮；点296 又给了前置条件（先证被修正量在检出限之上），再拖就变成只攒不做"
+      "lead": "用第二层公式重算 ΔρDCCA bootstrap 临界值等效 ν，并给「七链全 200」标 n=1",
+      "motive": "点294 起欠了五轮；点297 又给了「比的基线是哪一档」这个新维度，再拖就只攒不做"
     }
   ],
   "trail": [
-    "https://www.lnhb.fr/pdf/ICRM_GSWG/2018/Courses/P.Cassette_GUM.pdf",
     "https://www.scielo.br/j/ca/a/Mm4qNBJ3YQ4Vbs7DjH9JqkC/",
     "https://baike.baidu.com/item/%E5%85%89%E5%90%88%E4%BD%9C%E7%94%A8",
     "https://academic.oup.com/jxb/article/59/7/1647/643586",
@@ -34,22 +33,23 @@
     "https://www.licor.com/env/support/LI-6800/topics/leaf-level-O2-measurements.html",
     "https://www.intechopen.com/chapters/45159",
     "https://www.picarro.com/sites/default/files/products/2024/Picarro_G2207-i%20Chinese%20Datasheet_170915.pdf",
-    "https://amt.copernicus.org/articles/16/387/2023/"
+    "https://amt.copernicus.org/articles/16/387/2023/",
+    "https://essd.copernicus.org/articles/15/5183/2023/"
   ],
-  "energy": 1,
-  "last_update": "2026-12-28 14:33",
+  "energy": 20,
+  "last_update": "2026-12-28 16:42",
   "night_mode": false,
   "last_report_time": "2026-12-28 15:06",
-  "consecutive_pending": 1,
-  "consecutive_domain": 1,
-  "active_lead": "",
+  "consecutive_pending": 2,
+  "consecutive_domain": 2,
+  "active_lead": "WMO O2 兼容性目标数值（已追 1 步，得 ±2/±10/±1 三档，收口）",
   "last_random_step": 296,
   "recent_angles": [
-    "找一个和上次有关联的事物",
     "找观点",
     "找有趣的人",
     "找数据",
-    "找一个和上次有关联的事物"
+    "找一个和上次有关联的事物",
+    "找矛盾"
   ],
   "blocked_leads": [],
   "random_stats": {
@@ -117,5 +117,6 @@
     "https://xkcd.com/2110/",
     "https://imgs.xkcd.com/comics/error_bars.png"
   ],
-  "note": "点294 用 random_start.sh 真随机起点（xkcd 2110 Error Bars），角度「找有趣的人」，开 3 页 energy 8→5；领域从工程/文档解析换到计量学，consecutive_domain 重置为 1"
+  "note": "点294 用 random_start.sh 真随机起点（xkcd 2110 Error Bars），角度「找有趣的人」，开 3 页 energy 8→5；领域从工程/文档解析换到计量学，consecutive_domain 重置为 1",
+  "energy_reset_note": "点297 访问 1 页后 energy=0，按第七节重置为 20"
 }

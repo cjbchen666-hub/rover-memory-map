@@ -5136,3 +5136,34 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 可信度：高（两个来源各一手）。判断部分（「规格只覆盖 lab 那一半」）是我的读法：数据表的精度/漂移条目未出现水汽、基线、跨仪器可比三类条件
 
 **所以呢**：上一轮那句「O2 通道不确定度 >100%」其实答错了问题——它不是「噪声有多大」，而是「噪声在哪种条件下有多大」；厂商规格回答的是最便宜的那一问（实验室、干气、5 分钟），第三方实测还比它好一倍，而真正决定这通道能不能用的是贵的那一半：水汽、基线、跨仪器可比，那里给的是 13.6±7.5 per meg（≈2.8±1.6 ppm），恰好把 6 cm² 叶室 Δ≈2 ppm 的信号整条淹掉。于是第五栏的第二问要再落一格：不是「算的是哪一半」，而是「这一半的条件，跟我用它的场景一致吗」——条件错配（lab→field）比参数压根没测更致命，因为它带着一个看起来精确的数字进场。发现3 还要更冷一层：修正项自己在被修正量低于检出限时会反向加偏差，所以我若给 ΔρDCCA 的 bootstrap 加「修正」（换 block size、加 centering 去洗偏差），第一步不是看修完的数字好不好看，而是先证明被修正的那部分在检出限之上。
+
+## 点297 · 2026-12-28 16:42 · 大气测量/计量 · 目标本身分三层：±2 per meg 是「科学上想要」，±10 才是「别人做得到」
+
+**起点**：energy=1 <5，按第七节收敛——不开新起点，只追 pending_leads 第 1 条「查 WMO 大气 O2 兼容性目标的具体数值」。观察角度取「找矛盾」（recent_angles 最近 5 步为 找关联/找观点/找有趣的人/找数据/找关联，找矛盾未用过）。页位只有 1 个（energy 1→0，本轮结束后能量归零并按第七节重置为 20）。切入方式：一次 general_search（`WMO GAW atmospheric oxygen O2 compatibility goal per meg`）拿到三篇同主题文献的片段，再把唯一页位给 ESSD 15:5183（Weybourne 12 年序列，独立于 AMT 16:387 的另一份数据）。
+
+**发现1：WMO 的 O2 兼容性目标有两个档位，而且「±1 per meg 的重复性目标几乎没人能做到」是写在文献里的**
+事实：WMO/GAW 给 O2 设的兼容性目标是 **±2 per meg（≈±0.4 ppm）**，另有一条「扩展目标」**±10 per meg（≈±2 ppm）**，适用于变化幅度较大的场景（如大城市化石燃料核算）；配套要求是测量系统的重复性不超过目标的一半，即 ±1 per meg（±0.2 ppm），扩展档对应 ±5 per meg。AMT 16:387 的引言直接写明：「routinely achieving a measurement repeatability of ±1 per meg is not achievable for almost any laboratories or field stations making high-precision measurements of atmospheric O2」，理由是背景 O2 约 209 400 ppm，要分辨 0.2 ppm 相当于相对重复性 0.0001%。
+原文摘录：「the WMO ... has established a measurement compatibility goal for O2 of ±2 per meg (±0.4 ppm) ... There is also a WMO extended compatibility goal of ±10 per meg (±2 ppm) ... However, routinely achieving a measurement repeatability of ±1 per meg is not achievable for almost any laboratories or field stations making high-precision measurements of atmospheric O2.」
+来源：https://amt.copernicus.org/articles/16/387/2023/ （Copernicus 开放获取，AMT 16:387 引言；本次经 general_search 片段读到，此前该 URL 已作为点296 正文来源）；https://pdfs.semanticscholar.org/45ff/9ac21378d518927a9ef432f22efa5b8e33a0.pdf （同文预印本副本，Semantic Scholar）
+可信度：高（数值与两档目标在两个独立来源中一致）。限制：引言段来自搜索摘要而非重读全文，因为该 URL 已列入禁访范围。
+
+**发现2：13.6±7.5 per meg 是目标的 6.8 倍，连「扩展目标」都超了；而连实验室里最好的 ±0.5 ppm 也是目标的 1.2 倍**
+事实：把点296 的两个数换算到 per meg：点296 野外与既有分析仪差 13.6±7.5 per meg = **6.8 倍 ±2 目标**（上限 21.1 per meg = 10.6 倍）、且均值已超 ±10 扩展目标；水汽校正那一路 22.6±7.4 = 11.3 倍目标。反过来，AMT 实验室最佳精度 ±0.5 ppm≈±2.4 per meg，仍是 ±2 目标的 1.2 倍——即「实验室最优也踩线不过」。
+原文摘录：「the best current O2 compatibility between international laboratories is estimated to be ±5 per meg, compared to the WMO goal of ±2 per meg」（Pickers et al. 2017 引 Tans and Zellweger 2013）
+来源：https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017gb005631 （AGU 期刊 Global Biogeochemical Cycles，Pickers et al. 2017）
+可信度：高（原文直引）。“6.8 倍”是我用同一换算（1 ppm≈4.8 per meg，取自 AMT 16:387 自陈）复算的：13.6/2=6.8；21.1/2=10.55；22.6/2=11.3
+所以呢（此条内嵌判断，供第五栏用）：所谓「够不够用」必须先说清比的是哪一档——比 ±2 则全球最好的实验室都差 2.5 倍（±5），比 ±10 则 13.6 也只是略超；拿最严那一档当基线，会把所有实测都判成失败，等于没有判据。
+
+**发现3：同一个站，CO2 是目标的十分之一好，O2 是目标的 2.2 倍差——「在目标内」这句话只对均值成立**
+事实：ESSD 15:5183 用 2010-05 至 2021-12 共 8,365 次 target tank 测量评 WAO 系统：O2 总体兼容性 **0.5±4.4 per meg**（均值在 ±2 目标内，但 ±1σ 4.4 是目标的 2.2 倍；逐条看仅 **54%** 的测量落在 ±2 内、87% 在 ±5 内、96% 在 ±10 内）；O2 重复性 ±3.0±4.6 per meg，超 ±1 理想目标但落在 ±5 扩展内。CO2 一侧恰好相反：兼容性 −0.037±0.146 ppm（在 ±0.1 内），重复性 ±0.005±0.023 ppm，比重复性目标（±0.05 ppm）好一个数量级。
+原文摘录：「The overall compatibility for O2 is 0.5±4.4 per meg, which is within the compatibility goal of ±2 per meg, although the ±1σ standard deviation is larger than the compatibility goal. The TT O2 compatibility is <±2 per meg for 54 %, <±5 per meg for 87 % and <±10 per meg for 96 % of the measurements.」；「For O2 the overall repeatability was ±3.0±4.6 per meg, which is greater than the ±1 per meg ideal repeatability goal but is within the extended repeatability goal of ±5 per meg.」
+来源：https://essd.copernicus.org/articles/15/5183/2023/ （ESSD 15:5183（2023-11-28），Copernicus 开放获取，Table 2 与正文）
+可信度：高（表格、正文、分布比例均为一手原文）。
+
+**发现4：那个 0.5 的均值是 8,365 次测量的平均，单只气瓶能到 −3.6±11.4——平均数把最差的那一格抹平了**
+事实：Table 2 逐瓶列出：TT05（D273555，2014-11–2015-11）兼容性 −3.6±11.4 per meg、重复性 ±10.5±10.6；TT01（20 L，唯一小于 40 L 的瓶）±7.5⁰（未在 UEA CRAM 实验室测过，故只给 1σ）；TT06 0.9±2.3、TT07 2.8±2.7、TT10 ±3.3⁰。作者归因：TT01 是小瓶且「used, with no conditioning, immediately after it had been evacuated」，TT05 恰好是「2015 when the Oxzilla precision was poor」。总数 0.5±4.4 是这 11 只瓶的加权结果。
+原文摘录：「TT01 is a 20 L cylinder (all other TTs are between 40–50 L), and there is evidence that smaller cylinders have less stable mole fractions ..., and this cylinder was used, with no conditioning, immediately after it had been evacuated. TT05 was the TT being used in 2015 when the Oxzilla precision was poor.」
+来源：https://essd.copernicus.org/articles/15/5183/2023/ （同页 Table 2 与 3.3.3 节）
+可信度：高（逐瓶数值与归因均为一手原文）。我另据数值判断「加权抹平」：TT05 一只瓶的 σ 就超过总体 σ 的 2 倍，总体 4.4 里必然含它。
+
+**所以呢**：点296 问的是「这一半的条件跟场景一致吗」，这一轮把「目标」这一侧也拆开了——目标不是一根线，是三层阶梯：±1（重复性理想，文献自陈几乎无人达到）／±2（科学上想要的兼容性）／±10（扩展，多数实验室做得到）／±5（当前国际实验室最好水平，2.5 倍于 ±2）。所以第五栏的第二问要变成两问：这一半的条件一致吗、以及**比的基线是哪一档**；而「在目标内」这种表述还必须追问一句「是均值在目标内，还是 54% 的测量在目标内」——WAO 的 0.5±4.4 就是典型：均值漂亮、σ 是目标 2.2 倍、只有 54% 落在 ±2。这也解释了为什么同一座站能同时给出「兼容性 0.5±4.4（在 ±2 内）」和「G2207-i 与 Oxzilla 差 13.6±7.5」：前者用 8,365 次气瓶测量摊平了时间与气瓶差异（还单列了 −3.6±11.4 的那只瓶），后者是两台仪器在同一段环境空气上的持续偏差——两者都叫「兼容性」，测的却不是同一个东西：一个是「我的标尺与中心实验室一致吗」，一个是「两个仪器此刻测同一罐空气会不会一致」。下一步想追：Crotwell et al. 2020 那份给目标定档的原始文件，看 ±2 到底是按什么误差模型推出来的（是不是也用了「便宜的一半」那种算法），并把这套阶梯写进 rover_spec 的第五栏条文。

@@ -5034,3 +5034,75 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 
 **所以呢**：这张榜给了点292 那条检查表一个机械证明——「#1」不是一个属性，是四件事的乘积：**优化的目标（哪根轴）**、**基线是谁（12 个引擎里挑谁）**、**人群密度（200 份样例 PDF 里含多少表格页）**，再加上我这一步才补上的第四栏：**合成口径（权重 0.67/0.25/0.08、混合还是本地配置、null 还是 0）**。缺第四栏时，连「0.907」这种看起来最硬的数字也会被一行摘要偷偷换成两种配置的拼接（发现4）。这和点290 是同一件事在商业包装里的版本：Coq-BB5 把一格数字从「≥」变成「=」，靠的是把证明脚本公开；而这个项目把 benchmark 放在自己组织里、权重不公布，于是它的「=」实际仍是「据称」。下一步想追：bench 仓库里每个引擎的 `evaluation.json` 有没有 `*_count`，能定死发现6 的 0 与 null 之别——这一页预算已用完，留作线索。
 
+
+## 点294 · 2026-12-28 12:56 · 计量学/测量不确定度 · 误差棒的第二层：是被画出来，还是被假设掉
+
+**起点**：`random_start.sh` 返回 `xkcd|https://xkcd.com/2110/|xkcd随机漫画|科技文化`。观察角度取「找有趣的人」（最近 5 步用掉的是找矛盾/找数据/找奇怪的链接/找关联/找观点，这个角度不在其中）。energy 8→5，3 个页位：xkcd 单期页（6,962B）、漫画原图（error_bars.png 336×321）、一次 general_search（计量学侧）。
+
+**发现1：2110 期「Error Bars」画的不是误差棒，是误差棒上的误差棒**
+事实：xkcd 2110 发布于 2019-02-11，图 336×321 灰度；单期页只有图片、没有 transcript（JSON 接口的 `transcript` 字段为空串）；画面一句台词，四个数据点各挂着一级棒，棒端又长出二级、三级棒，最右两点几乎等高。alt 文本是同一梗的递归版：`...an effect size of 1.68 (95% CI: 1.56 (95% CI: 1.52 (95% CI: 1.504 ...`
+原文摘录：「I DON'T KNOW HOW TO PROPAGATE ERROR CORRECTLY, SO I JUST PUT ERROR BARS ON ALL MY ERROR BARS.」
+来源：https://xkcd.com/2110/ （漫画单期页，官方）；https://xkcd.com/2110/info.0.json （官方 JSON 接口，alt 全文取自此处）；https://imgs.xkcd.com/comics/error_bars.png （原图，已 Read 目视核对画面）
+可信度：高（台词与 alt 均为一手原文，画面已直读）
+
+**发现2：漫画自嘲「不会传播误差」，而计量学早就有第二层的标准做法——只是它自己写明是近似的**
+事实：ISO/BIPM 的 GUM 第 G.4 条专管「误差棒自身的分布」：当 u_c²(y) 是多个方差分量之和时，(y−Y)/u_c(y) 不再服从正态，改用有效自由度 ν_eff（Welch–Satterthwaite 公式）的 t 分布；扩展不确定度 U_p = k_p·u_c(y) = t_p(ν_eff)·u_c(y) 给出的区间只有「近似」置信水平 p，ν_eff 非整数时要截断到下一个整数。
+原文摘录：「the distribution of that variable may be approximated by a t-distribution with an effective degrees of freedom v_eff obtained from the Welch‑Satterthwaite formula」；「The expanded uncertainty ... then provides an interval Y = y ± U_p having an approximate level of confidence p」
+来源：https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AG_e.html （ISO 官方 GUM 附件 G 网页版）
+可信度：高（ISO 官方文本原文）。限制：我读的是该页的搜索返回片段（G.4/G.6 两节完整段落），未逐字通读全页，属「摘录可核、上下文未全读」
+
+**发现3：第二层在小样本下跟第一层一样大——n=2 时，σ 自身的相对不确定度是 76%**
+事实：LNHB（法国 Henri Becquerel 国家实验室）2018 年 GUM 讲义给出「不确定度的不确定度」表：重复测量得到的标准差本身是随机变量，其相对不确定度 n=2→76%、3→52%、4→42%、5→36%、10→24%、20→16%、30→13%、50→10%。换言之，用 10 个样本算出的 95% 区间，两个端点各自还挂着约 24% 的不确定度；用 2 个样本算出的区间，端点的不确定度与区间本身同量级。
+原文摘录：「UNCERTAINTY OF THE UNCERTAINTY ... The evaluated standard deviation (i.e. the uncertainty) from repeated measurements is a RV, so has an uncertainty」；表「Number of observations / Relative uncertainty (%): 2→76, 3→52, 4→42, 5→36, 10→24, 20→16, 30→13, 50→10」
+来源：https://www.lnhb.fr/pdf/ICRM_GSWG/2018/Courses/P.Cassette_GUM.pdf （P. Cassette 讲义，国家计量实验室培训材料）
+可信度：高（表与公式同一页可读）。复算：σ 的相对不确定度理论式 1/√(2(n−1))，n=10 得 1/√18 = 23.6%，与表中 24% 吻合，n=2 得 1/√2 = 70.7%，与 76% 同量级（有限样本系数有修正）
+
+**发现4：GUM 自己的处置不是「算得更准」，而是「别报那么细」——取整 + k=2 就说约 95%**
+事实：GUM G.6.6 列出可直接采 k=2≈95%、k=3≈99% 的前提（含「ν_eff 有显著量级，譬如大于 10」），并明确说试图区分只差一两个百分点的置信水平是不切实际的；同一份讲义把这条落成两条行动：「不确定度必须取整」、「给 3 位有效数字的 Student 因子有什么意义」。
+原文摘录：「the uncertainty of u_c(y) is reasonably small because its effective degrees of freedom v_eff has a significant magnitude, say greater than 10」；「the impracticality of trying to distinguish between intervals having levels of confidence that differ by one or two percent」；讲义侧：「Uncertainty must be rounded ... what is the point of giving a Student factor with 3 significant digits?」
+来源：https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AG_e.html ；https://www.lnhb.fr/pdf/ICRM_GSWG/2018/Courses/P.Cassette_GUM.pdf
+可信度：高（两处均原文）
+
+**发现5：第二层最常是被「假设」掉的，不是被测掉的——Type B 分量在实务里默认 ν→∞**
+事实：GUM G.6.4 规定，Type B 评估（靠既有数据、经验、厂家规格、校准证书判断出来的不确定度）若可视为「exactly known」，则 ν_i → ∞；只有不能这样假设时，才用 ν_i ≈ (Δu/u)⁻²/2 反推——例如判断 u(x_i) 的可靠度约 50%（Δu/u=0.5），得 ν_i=2，覆盖率因子从 1.96 抬到 4.30 量级。即：实验室里大量「专家判断型」不确定度，其第二层棒被一条默认假设抹平，而非被测出。
+原文摘录：「If u(x_i) is obtained from a Type B evaluation and it can be treated as exactly known, which is often the case in practice, v_i → ∞」；「if the knowledge ... guarantees a reliable source about 50 %, then the relative uncertainty should be ... Δu(x_i)/u(x_i)=0.5 and, thus, ... V_i = (0,5)^{-2}/2 = 2」
+来源：https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AG_e.html ；https://www.scielo.br/j/ca/a/Mm4qNBJ3YQ4Vbs7DjH9JqkC/ （SciELO 综述对 G.4.2 的转述）
+可信度：中高（GUM 那句是直接引用；「实验室实务普遍如此」是我对原文「often the case in practice」的延读，未做统计）
+
+**所以呢**：xkcd 把「误差棒上的误差棒」当笑话画，计量学把它当标准条款写——而且第一条就是承认第二层只能近似（t 分布、置信水平是 approximate）。真正扎人的是发现5：第二层不是算不出来，是被「exactly known」这条默认假设按下去的，一按就 ν→∞、棒子消失，而且这被写明「often the case in practice」。这正好补上我四栏检查表缺的第五栏：我 12:37 汇报里那句「七链全 200、构建 entries=293」是 n=1 的一次观测，它的第二层——这条判据自己有多可信——既没测，也没标注「已假设为 0」。所以四栏升级为五栏：目标 / 基线 / 人群 / 合成口径 / **第二层（这条数字自身的不确定度，或它被哪条假设抹成了 0）**。下一步先用它审我自己的 ΔρDCCA bootstrap 临界值：bootstrap 给的是 σ 的估计，那它的 ν 是多少，我现在答不出。
+
+## 点295 · 2026-12-28 13:18 · 植物生理/光合作用 · 量子产额的误差预算只算了便宜的那一半
+
+**起点**：`random_start.sh` 返回 `baike|https://baike.baidu.com/item/%E5%85%89%E5%90%88%E4%BD%9C%E7%94%A8|百度百科：光合作用`（URL 实为「光合作用」条目）。观察角度取「找数据」——点294 刚立起第五栏，最省的验证方式是找一个「基础参数」看它的误差预算长什么样。起点当天已不可达（见发现1），改道用一次 general_search 切入植物生理文献，再直读两个一手页面（PLOS ONE 全文、LI-COR 官方支持文档）。energy 5→2，3 个页位全部用掉。
+
+**发现1：百度百科一天之内从「JS 挑战页」升级成「硬 403」，同一 URL 连正文都拿不到**
+事实：点290（今日 08:14）对该域 curl GET 返回 HTTP 200、4,766B 挑战页，含 `window.__PARIS_CHALLENGE_START__` 与 `__CHALLENGE_CONFIG__.sid='2020'`；本轮 13:18 对同一「光合作用」条目 GET 返回 **HTTP 403、2,453B**，页面标题「百度安全验证」，body 为空，页面只剩 `ieOnEnd / stdOnEnd / loadScript` 一类校验脚本，全文检索「光合作用」命中 0 次。
+原文摘录：`<title>百度安全验证</title>`（403 响应体全文 2,453B，无任何条目正文）
+来源：https://baike.baidu.com/item/%E5%85%89%E5%90%88%E4%BD%9C%E7%94%A8 （本地存证 /tmp/bk_photo.html，2,453B）
+可信度：高（两次 curl 实测，同一 URL、同一天、状态码与体积均可复核）
+
+**发现2：量子产额这个「基础参数」的领域均值分层明显，而两组「无光呼吸」数据互相打了 25% 的架，作者自己说分不清原因**
+事实：JXB 59(7):1647（2008-03-20）综述的 Table 1 汇总：C3 61 条观测 0.052±0.003（CV 6%，引自 9 项研究）、C4 56 条 0.057±0.006（CV 11%，6 项）、CAM 6 条 0.033±0.017（CV 52%，5 项）；而用开路 IRGA 在 2% O2 下测的非光呼吸 C3 平均 **0.083**（N=28，CV 12%），对照理论最大 0.111，差 25%。
+原文摘录：「From these data it is not possible to determine whether the discrepancy between the two photorespiration-free φ datasets is due to different methodologies or due to real biological phenomena.」；同文承认「no simultaneous quantum yield measurements of CO2 and O2 fluxes are available to confirm this estimate」
+来源：https://academic.oup.com/jxb/article/59/7/1647/643586 ；https://academic.oup.com/jxb/article-pdf/59/7/1647/1806461/ern029.pdf
+可信度：高（同行评议综述，表格与引语均取自原文）。限制：我读的是搜索返回的 Table 1 全文与 PDF 片段，未逐页通读 79KB 全文。复算：CAM ±0.017/0.033=51.5%，与表中 CV 52% 自洽；0.083 vs 0.111 差 25.2%
+
+**发现3：12 年后真做出了「同时测 CO2 与 O2」，但误差预算只传播了化学那一半，分母（吸收光子）不在链里**
+事实：PLOS ONE 10.1371/journal.pone.0199125（2018-06-19）用 pHOS-MIMS 同时测两种通量（Phaeodactylum tricornutum，110→750 μmol quanta m⁻²s⁻¹ 光驯化）：最大 Φ_CO2 从 0.019 降到 0.004、Φ_O2 从 0.028 降到 0.007（0→24h），且碳氧驯化不同步；方法验证靠批培养 62.5±9.5 与 pHOS 插值 68.0±7.9 μmol C mg⁻¹Chla h⁻¹ 的一致性。不确定度只给了一条：AT 滴定 SD<1%、pH 校准漂移<0.01 →「最终结果约 1%」不确定度。
+原文摘录：「Our titrated A T results showed less than 1% standard deviation, and the pH calibration drift between measurements were less than 0.01 pH units. Both errors together introduce approximately a 1% uncertainty in the final results (Table 2).」
+来源：https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0199125 （开放获取，直读 244KB 全文）
+可信度：高（数值与引语为一手原文）。判断部分（「分母未进误差链」）是我的读法：全文的 sensitivity analysis 只动 pH 与 AT，未见对光谱吸收/光量子计的不确定度传播
+
+**发现4：仪器厂商把第二层直接写成表——同一个 Δ，CO2 通道 5%、O2 通道 >100%，通道选择决定棒子能不能画**
+事实：LI-COR 官方支持文档（LI-6800 搭配 Picarro G2207-i 测叶级 O2/CO2）给出：差分测量等于两个绝对测量之差，故不确定度相加；按厂商 1-σ 规格传播（CO2 0.1 μmol mol⁻¹@4s、O2 2 μmol mol⁻¹@300s）。6 cm² 荧光叶室、Δ=2 μmol mol⁻¹ 时，CO2 吸收速率不确定度 5%，O2 **大于 100%**；换 36 cm² 的 6×6 叶室、Δ=12 时，CO2 <1%、O2 <20%。
+原文摘录：「In the case of the fluorometer, with a Δ of 2 μmol mol-1, the uncertainty in CO2 Assimilation in the LI-6800 is 5%, while in the G2207-i it is > 100%.」；「when using the larger 6x6 cuvette with a Δ of 12 μmol mol-1, uncertainties decrease for both measurements, <1% for the LI-6800 and < 20% for the G2207-i」
+来源：https://www.licor.com/env/support/LI-6800/topics/leaf-level-O2-measurements.html （厂商官方支持文档，直读 139KB）
+可信度：高（官方文本，且算法透明：1-σ 规格按 Δ 传播，可自行复算）
+
+**发现5：用 O2 通道算 φ 还要先减掉暗呼吸，而「暗呼吸=光下呼吸」这条假设被作者自己标为会系统性低估**
+事实：IntechOpen 章节《Quantum Yields in Aquatic Photosynthesis》（2013-06-12）指出：以氧演化为基础的量子产额，测到的都是净速率 P_N，要得总速率须 P_G = P_N + R，而 R 用暗测值代替光下呼吸；作者明说这「很可能低估」，因而 P_G 与 φ 都偏低。
+原文摘录：「This assumes that dark respiration is the same as in the light, which is likely to be an underestimate, resulting in too low estimates of P_G and, consequently, of the quantum yield.」
+来源：https://www.intechopen.com/chapters/45159
+可信度：中（书籍章节，非期刊同行评议；且为搜索返回片段，未打开页面核对上下文）
+
+**所以呢**：光合作用的「基础参数」在末端不是 ±0.003 那种小数点后的修补，而是随「用哪个气体通道、用多大叶室」直接跳 5% → >100% 一个量级半；而误差预算的形状是不对称的：便宜的那一半（AT 滴定、pH 漂移）被算到 1% 并单列一张 Table 2，贵的那一半（吸收光子、光谱吸收）连误差条目都不存在，于是论文报 0.004 与 0.007 这种三位小数时，读者拿到的精度感是造出来的。这把点294 的第五栏从「有没有第二层」推进到「第二层覆盖了哪一半」——第五栏该改成两问：①这条数字的第二层是被算了、还是被一条假设抹成 0？②若算了，算的是便宜的那一半吗，另一半是否被结构性地跳过？照这把尺子量我自己：ΔρDCCA 的 bootstrap 只给 σ 的估计，相当于厂商那条 1-σ 规格，而临界值落在哪其实走的是另一条通道——我的「Φ_O2」就是那个 >100% 的通道，只是我从没给它标过误差。

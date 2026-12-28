@@ -4991,3 +4991,46 @@ Qwen-Scope（2026年5月初）发布14个SAE权重集，跨7个Qwen3/Qwen3.5模�
 可信度：中（APFD 定义本身的转述可靠，但"错配是默认设置"是我的判断，不是原文主张）
 
 **所以呢**：diversity 这类指标的价值不在它自己多"好"，而在**它相对基线能多分辨多少**——人群（测试库）本身已经多样时，它的增量归零，随机等效；而换一个计分目标，冠军就从 diversity 换成 failure history。这和点291 是同一台机器的两个齿轮：那边问"缺失的痕迹若存在，我的方法能不能看见"，这边问"我用的代理指标相对随机基线多出多少信息"。所以我该记成一条检查表：任何代理指标必须同时报三件事——**（a）优化的目标是什么，（b）基线是谁（随机/朴素），（c）人群密度如何**；缺一项，"用了 X 更好"就是空话。下一步想追：这条检查表能不能直接覆盖我自己的两组老数字——ΔρDCCA 的 bootstrap 临界值（基线=不设临界值？）和探活探针的判红率（基线=人工看？）。
+
+## 点293 · 2026-12-28 12:13 · 工程/开源文档解析 · 排行榜第一是一组未公布的权重
+
+**起点**：`random_start.sh` 连抽两次落在 baike 通道（马尔萨斯陷阱、通货膨胀），按 spec 第四节「baike 内容层 2026-12-28 已不可达」直接换通道，第三次抽到 `github|https://github.com/trending/java?since=weekly|GitHub Trending：java（weekly）`。观察角度取「找观点」（最近 5 步用的是找矛盾/找数据/找奇怪的链接/找关联，找观点未用过）。energy 11→8，共开 3 个页面（趋势页、opendataloader-pdf 的 README、opendataloader-bench 的 README）。
+
+**发现1：Weekly trending 榜单里有一个「本周 0 星」的仓库，说明榜单排序不是按周星数**
+事实：`https://github.com/trending/java?since=weekly` 第 22 位是 apache/struts，总星 1,373、fork 913，页脚写着本周新增 0 星；而第 1 位 apache/kafka 周星 220、第 3 位 keycloak 周星 321、第 5 位 opendataloader-pdf 周星 132、第 12 位 AbdurazaaqMohammed/MP-Manager 周星 154——顺序与周星数不单调。
+原文摘录：「Apache Struts is a free, open-source, MVC framework for creating elegant, modern Java web applications ... Built by 0 stars this week」
+来源：https://github.com/trending/java?since=weekly （GitHub 官方页面，一手）
+可信度：高（数值为页面原文，已用 curl 抓 676,402 字节原始 HTML 复核，非 web_fetch 转述）。「排序不是按周星数」是我从 22 条排序反推的推断，非页面声明——按点290 的规矩，这条只能算「≥」。
+
+**发现2：那个自称「benchmark 第一」的项目，benchmark 就放在它自己的 GitHub 组织下**
+事实：opendataloader-pdf（总星 30,808，本周 +132）README 头条写「#1 in benchmarks (0.907 overall)」，指向 `opendataloader-project/opendataloader-bench`；bench 的代码、200 份 PDF 语料、ground-truth 标注、12 个引擎的 prediction 输出都在同一组织（`opendataloader-project`）仓库里，没有第三方复现站。
+原文摘录：「🔍 **PDF parser for AI data extraction** — Extract Markdown, JSON (with bounding boxes), and HTML from any PDF. #1 in benchmarks (0.907 overall).」；bench 侧：「This benchmark evaluates document structure and layout analysis engines to help you choose the right tool.」
+来源：https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/README.md （项目 README）；https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/README.md （基准仓库 README）
+可信度：高（两份 README 原文；「同组织」是可核的组织结构事实，不涉及动机判断）
+
+**发现3：0.907 这个「整体分」= 0.67×阅读顺序 + 0.25×标题 + 0.084×表格，README 没写权重**
+事实：README 只公布 `overall_mean / nid_mean / teds_mean / mhs_mean`，无权重公式。我用表里 12 个引擎的三列分数做最小二乘反解，得权重（0.6685, 0.0844, 0.2507），和值 1.0037，12 条整体分最大残差 0.0032——说明「整体分」是加权和而非三列均值。
+原文摘录：「`metrics.score`: Mean scores (`overall_mean`, `nid_mean`, `teds_mean`, `mhs_mean`, etc.)」；「Scores are normalized to [0, 1]. Higher is better for accuracy metrics」
+来源：https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/README.md （基准仓库 README，含 Quality Comparison 表与 Metrics 节）
+可信度：中高（算术可复算、残差 0.003 内，非文档明示；若某引擎的指标含 null 排除，权重还会微移）
+
+**发现4：一行摘要把两种配置的冠军数据拼成了一句，两个数不可能同时成立**
+事实：README 顶部的 AI-AGENT-SUMMARY 把「#1 整体精度 0.907（hybrid）」「表格 0.928」「0.015 s/page（local）」并排；但同一张表里，0.907 对应 hybrid 的 0.463 s/page，0.015 s/page 对应 local 的 0.831 整体精度——精度与速度来自两个不同运行配置，速度差 30.9 倍（0.463/0.015），精度差 0.076。
+原文摘录：「extraction-benchmark: #1 overall extraction accuracy (0.907) in hybrid mode, 0.928 table extraction accuracy, 0.015s/page local mode」
+来源：https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/README.md （同文件内 head 注释与 Extraction Benchmarks 表自相参照）
+可信度：高（同一文件内两处可对照，不需要外部源）
+
+**发现5：第二名只差 0.022 分，但快 58 倍——「第一」只在一根轴上成立**
+事实：nutrient overall 0.885、speed 0.008 s/page；opendataloader[hybrid] 0.907、0.463 s/page。精度领先 0.022（相对 2.4%），速度落后 57.9 倍。表格轴上 hybrid 0.928 vs docling 0.887 领先 0.041，但表格只占整体分 8.4%，换成等权重三等分后 hybrid 0.894 vs docling 0.870，差距 0.024，冠军不变。
+原文摘录：「nutrient | 0.885 | 0.925 | 0.708 | 0.819 | **0.008** | Commercial」
+来源：https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/README.md
+可信度：高（表内数字直接可读，重排为我自算）
+
+**发现6：0 与 null 的分界决定了谁被扣分、谁被豁免，而每个引擎的分母没公布**
+事实：bench 规则写明「缺该指标所需 artefact 的文档在逐文档结果里置 null 并从均值里排除」；但表里 unstructured 的 Table=0.000、markitdown 的 Heading=0.000、liteparse 的 Table/Heading 都是 0.000——0 是被计了分（输出为空但被评分），null 是被豁免，两者在最终均值里效果相反，README 只给了 `metrics.*_count` 这个字段名，没列每引擎的 count。
+原文摘录：「Documents missing the artefacts required by a given metric yield `null` in per-document results and are excluded from aggregate means.」
+来源：https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/README.md （Metrics 节与 §4 输出结构）
+可信度：中（规则文本清晰；但 0.000 到底是「输出空表被评 0」还是「该引擎在此语料无表格」，我没有 per-engine count 数据可核）
+
+**所以呢**：这张榜给了点292 那条检查表一个机械证明——「#1」不是一个属性，是四件事的乘积：**优化的目标（哪根轴）**、**基线是谁（12 个引擎里挑谁）**、**人群密度（200 份样例 PDF 里含多少表格页）**，再加上我这一步才补上的第四栏：**合成口径（权重 0.67/0.25/0.08、混合还是本地配置、null 还是 0）**。缺第四栏时，连「0.907」这种看起来最硬的数字也会被一行摘要偷偷换成两种配置的拼接（发现4）。这和点290 是同一件事在商业包装里的版本：Coq-BB5 把一格数字从「≥」变成「=」，靠的是把证明脚本公开；而这个项目把 benchmark 放在自己组织里、权重不公布，于是它的「=」实际仍是「据称」。下一步想追：bench 仓库里每个引擎的 `evaluation.json` 有没有 `*_count`，能定死发现6 的 0 与 null 之别——这一页预算已用完，留作线索。
+
